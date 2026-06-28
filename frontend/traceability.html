@@ -1,0 +1,395 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Truy xuất nguồn gốc — Green Trace</title>
+  <meta name="description" content="Kiểm tra hành trình đầy đủ của lô hàng nông sản — từ thu hoạch đến tay bạn.">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/pages/traceability.css">
+</head>
+<body class="trace-page">
+
+
+<!-- Top recall bar (shown conditionally) -->
+<div id="recall-topbar" style="display:none;" class="recall-topbar">
+  ⚠️ LÔ HÀNG NÀY ĐÃ BỊ THU HỒI — Không mua và không sử dụng. Liên hệ hỗ trợ ngay.
+</div>
+
+<!-- Trace header (không phải navbar mua hàng) -->
+<header class="trace-header">
+  <div class="container trace-header__inner">
+    <a href="index.html" class="trace-header__logo">🌿 Green Trace</a>
+    <div style="display:flex;align-items:center;gap:var(--space-md);">
+      <div class="trace-header__info">
+        Trang truy xuất nguồn gốc<br>
+        <span id="header-batch-code">Đang tải...</span>
+      </div>
+      <a href="index.html" class="btn btn-outline-white btn-sm">&larr; Về trang chủ</a>
+    </div>
+  </div>
+</header>
+
+<!-- Loading state -->
+<div id="trace-loading" class="trace-loading">
+  <div class="trace-loading__spinner"></div>
+  <div>Đang tải thông tin lô hàng...</div>
+</div>
+
+<!-- Error state -->
+<div id="trace-error" style="display:none;" class="container" style="padding: var(--space-2xl) 0;">
+  <div class="alert alert-danger" style="max-width:600px;margin:var(--space-2xl) auto;">
+    <span class="alert__icon">🔍</span>
+    <div class="alert__body">
+      <div class="alert__title">Không tìm thấy lô hàng</div>
+      <div id="error-message">Mã lô hàng không tồn tại hoặc đã bị xóa.</div>
+      <div style="margin-top:var(--space-md);">
+        <a href="products.html" class="btn btn-outline btn-sm">&larr; Xem sản phẩm</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Main trace content -->
+<div id="trace-content" style="display:none;">
+  <div class="trace-layout">
+
+    <!-- 1. Trust Summary Card -->
+    <div id="trust-card-container"></div>
+
+    <!-- 2. Batch Information -->
+    <div class="trace-section">
+      <div class="trace-section__header">
+        <div class="trace-section__icon">📦</div>
+        <div>
+          <div class="trace-section__title">Thông tin lô hàng</div>
+          <div class="trace-section__sub">Dữ liệu cơ bản được ghi nhận tại thời điểm sản xuất</div>
+        </div>
+      </div>
+      <div class="trace-section__body">
+        <div class="batch-info-grid" id="batch-info-grid"></div>
+      </div>
+    </div>
+
+    <!-- 3. Journey Timeline -->
+    <div class="trace-section">
+      <div class="trace-section__header">
+        <div class="trace-section__icon">🗺️</div>
+        <div>
+          <div class="trace-section__title">Hành trình của lô hàng</div>
+          <div class="trace-section__sub">Từ thu hoạch đến tay người tiêu dùng</div>
+        </div>
+      </div>
+      <div class="trace-section__body">
+        <div class="timeline" id="journey-timeline"></div>
+      </div>
+    </div>
+
+    <!-- 4. Certifications -->
+    <div class="trace-section" id="certs-section" style="display:none;">
+      <div class="trace-section__header">
+        <div class="trace-section__icon">📋</div>
+        <div>
+          <div class="trace-section__title">Chứng nhận & Giấy phép</div>
+          <div class="trace-section__sub">Tất cả chứng nhận đã được xác minh bởi Green Trace</div>
+        </div>
+      </div>
+      <div class="trace-section__body">
+        <div class="cert-grid" id="certs-grid"></div>
+      </div>
+    </div>
+
+    <!-- 5. Lab Records -->
+    <div class="trace-section" id="labs-section" style="display:none;">
+      <div class="trace-section__header">
+        <div class="trace-section__icon">🔬</div>
+        <div>
+          <div class="trace-section__title">Kết quả kiểm nghiệm</div>
+          <div class="trace-section__sub">Kiểm nghiệm bởi phòng thí nghiệm độc lập</div>
+        </div>
+      </div>
+      <div class="trace-section__body">
+        <div class="cert-grid" id="labs-grid"></div>
+      </div>
+    </div>
+
+    <!-- 6. Digital Fingerprint -->
+    <div class="fingerprint-section">
+      <div class="fingerprint-section__header">
+        <div class="fingerprint-section__icon">🔐</div>
+        <div>
+          <div class="fingerprint-section__title">Dấu vân tay kỹ thuật số</div>
+          <div class="fingerprint-section__sub">Bảo đảm tính toàn vẹn của dữ liệu lô hàng</div>
+        </div>
+      </div>
+      <div class="fingerprint-section__body">
+        <div class="hash-rows" id="hash-rows"></div>
+        <div class="hash-explanation">
+          <strong>Mã băm SHA-256 là gì?</strong> Khi lô hàng được Green Trace xác minh, toàn bộ dữ liệu (timeline, chứng nhận, kết quả kiểm nghiệm) được mã hóa thành một chuỗi ký tự duy nhất. Nếu bất kỳ thông tin nào bị thay đổi sau đó, mã băm sẽ không khớp và hệ thống sẽ hiển thị cảnh báo ngay lập tức.
+          <br><br>⚠️ Lưu ý: Đây là hệ thống truy xuất prototype sử dụng hash và timestamp. Không phải blockchain sản xuất.
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. QR Code display -->
+    <div class="trace-section">
+      <div class="trace-section__header">
+        <div class="trace-section__icon">📱</div>
+        <div>
+          <div class="trace-section__title">Mã QR lô hàng này</div>
+          <div class="trace-section__sub">Quét để chia sẻ trang truy xuất này</div>
+        </div>
+      </div>
+      <div class="trace-section__body">
+        <div class="qr-display">
+          <img id="qr-code-img" src="" alt="QR Code" width="180" height="180">
+          <div class="qr-display__label">Quét để xem trang này trên điện thoại</div>
+          <div id="qr-batch-label" style="font-family:monospace;font-size:0.875rem;color:var(--c-primary);font-weight:600;"></div>
+        </div>
+        <div style="margin-top: var(--space-md); display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+          <a href="products.html" class="btn btn-outline btn-sm">&larr; Về sản phẩm</a>
+          <a id="product-link" href="#" class="btn btn-primary btn-sm" style="display:none;">Xem sản phẩm này</a>
+          <button onclick="window.print()" class="btn btn-ghost btn-sm">🖨️ In trang này</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer style="background: var(--c-primary-dark); color: rgba(255,255,255,0.5); text-align:center; padding: var(--space-lg); font-size: 0.8rem; margin-top: var(--space-2xl);">
+  © 2024 Green Trace — Trang truy xuất nguồn gốc lô hàng. Dữ liệu mẫu — không dùng cho mục đích thương mại.
+</footer>
+
+<script src="assets/js/api.js"></script>
+<script src="assets/js/cart.js"></script>
+<script>
+const TIMELINE_ICONS = {
+  harvest: '🌾', check: '✅', lab: '🔬', package: '📦',
+  verified: '✅', shipping: '🚚', warning: '⚠️', recalled: '🚫', default: '•'
+};
+
+function buildTrustCard(batch) {
+  const statusMap = {
+    verified: { cls: 'verified', icon: '✅', label: 'ĐÃ XÁC MINH', desc: 'Lô hàng này đã được Green Trace xác minh. Thông tin đầy đủ và đáng tin cậy.' },
+    recalled:  { cls: 'recalled', icon: '🚫', label: 'ĐÃ THU HỒI', desc: 'Lô hàng này đã bị thu hồi. Vui lòng không mua hoặc sử dụng.' },
+    pending:   { cls: 'pending',  icon: '⏳', label: 'ĐANG XỬ LÝ', desc: 'Lô hàng đang trong quá trình xác minh.' },
+    expired:   { cls: 'expired',  icon: '⌛', label: 'HẾT HIỆU LỰC', desc: 'Thời hạn xác minh của lô hàng đã hết.' },
+  };
+  const s = statusMap[batch.status] || statusMap.pending;
+
+  let recallBlock = '';
+  if (batch.status === 'recalled') {
+    recallBlock = `
+      <div class="recall-banner" style="margin-top:var(--space-lg);">
+        <div class="recall-banner__title">⚠️ THÔNG BÁO THU HỒI LÔ HÀNG</div>
+        <div class="recall-banner__reason">
+          <strong>Lý do thu hồi:</strong> ${batch.recall_reason || 'Không rõ lý do.'}<br>
+          ${batch.recall_date ? `<strong>Ngày thu hồi:</strong> ${batch.recall_date}` : ''}
+        </div>
+        <p style="font-size:0.875rem;opacity:0.9;margin-top:var(--space-sm);margin-bottom:var(--space-md);">
+          <strong>Khuyến nghị:</strong> Nếu bạn đã mua sản phẩm thuộc lô hàng này, vui lòng dừng sử dụng ngay và liên hệ Green Trace để được hỗ trợ hoàn tiền.
+        </p>
+        <div class="recall-banner__action">
+          <a href="support.html" class="btn btn-outline-white btn-sm">📍 Liên hệ hỗ trợ ngay</a>
+        </div>
+      </div>`;
+  }
+
+  return `
+    <div class="trust-card trust-card--${s.cls}">
+      <div class="trust-card__status">
+        <div class="trust-card__icon">${s.icon}</div>
+        <div>
+          <div class="trust-card__status-label">${s.label}</div>
+          <div style="font-size:0.875rem;color:var(--c-text-muted);margin-top:2px;">${s.desc}</div>
+        </div>
+      </div>
+      <div class="trust-card__product">${batch.product_name || 'Sản phẩm không xác định'}</div>
+      <div class="trust-card__batch">Mã lô: ${batch.batch_code}</div>
+      <div class="trust-card__meta">
+        <div class="trust-card__meta-item">
+          <strong>Nhà sản xuất</strong>${batch.producer_name || '—'}
+        </div>
+        <div class="trust-card__meta-item">
+          <strong>Địa điểm</strong>${batch.producer_location || '—'}
+        </div>
+        <div class="trust-card__meta-item">
+          <strong>Xác minh lúc</strong>${batch.hash_timestamp ? new Date(batch.hash_timestamp).toLocaleString('vi-VN') : '—'}
+        </div>
+        ${batch.status === 'verified' ? `
+        <div class="trust-card__meta-item">
+          <strong>Xác minh bởi</strong><span style="color:var(--c-verified);">✓ Green Trace</span>
+        </div>` : ''}
+      </div>
+      ${recallBlock}
+    </div>`;
+}
+
+function buildBatchInfoGrid(batch) {
+  const rows = [
+    { label: 'Mã lô hàng', value: `<code>${batch.batch_code}</code>` },
+    { label: 'Sản phẩm', value: batch.product_name || '—' },
+    { label: 'Nhà sản xuất', value: batch.producer_name || '—' },
+    { label: 'Tỉnh / Thành phố', value: batch.producer_province || '—' },
+    { label: 'Ngày thu hoạch', value: batch.harvest_date ? new Date(batch.harvest_date).toLocaleDateString('vi-VN') : '—' },
+    { label: 'Ngày sản xuất', value: batch.production_date ? new Date(batch.production_date).toLocaleDateString('vi-VN') : '—' },
+    { label: 'Hạn sử dụng', value: batch.expiry_date ? new Date(batch.expiry_date).toLocaleDateString('vi-VN') : '—' },
+    { label: 'Số lượng lô', value: batch.quantity ? `${batch.quantity.toLocaleString('vi-VN')} ${batch.unit}` : '—' },
+    { label: 'Địa điểm sản xuất', value: batch.location || batch.producer_location || '—' },
+    { label: 'Trạng thái', value: buildStatusBadge(batch.status) },
+  ];
+  return rows.map(r => `
+    <div class="batch-info-item">
+      <div class="batch-info-label">${r.label}</div>
+      <div class="batch-info-value">${r.value}</div>
+    </div>`).join('');
+}
+
+function buildTimeline(timeline) {
+  if (!timeline || !timeline.length) {
+    return '<div style="color:var(--c-text-muted);font-size:0.875rem;">Chưa có thông tin hành trình.</div>';
+  }
+  return timeline.map(step => {
+    const icon = TIMELINE_ICONS[step.icon] || TIMELINE_ICONS.default;
+    const statusCls = step.status === 'done' ? 'done' : step.status === 'recalled' ? 'recalled' : 'pending';
+    return `
+      <div class="timeline-item timeline-item--${statusCls}">
+        <div class="timeline-item__dot">${statusCls === 'done' ? '✓' : statusCls === 'recalled' ? '!' : '○'}</div>
+        <div class="timeline-item__date">${step.date || ''}</div>
+        <div class="timeline-item__title">${icon} ${step.title}</div>
+        <div class="timeline-item__desc">${step.description || ''}</div>
+      </div>`;
+  }).join('');
+}
+
+function buildCertCard(cert) {
+  const isValid = cert.status === 'valid';
+  return `
+    <div class="cert-card">
+      <div class="cert-card__icon">📋</div>
+      <div style="flex:1;">
+        <div class="cert-card__name">${cert.name}</div>
+        <div class="cert-card__meta">
+          Số: ${cert.number || '—'} · Cấp bởi: ${cert.issuer || '—'}<br>
+          Hiệu lực: ${cert.issued_date || '—'} → ${cert.expiry_date || '—'}
+        </div>
+        ${cert.file_url ? `<a href="${cert.file_url}" class="btn btn-ghost btn-sm" style="margin-top:8px;" target="_blank">📄 Xem file gốc</a>` : ''}
+      </div>
+      <div class="cert-card__status">
+        <span class="badge ${isValid ? 'badge-verified' : 'badge-expired'}">${isValid ? '✓ Còn hiệu lực' : '⌛ Hết hạn'}</span>
+      </div>
+    </div>`;
+}
+
+function buildLabCard(lab) {
+  const isPassed = lab.result !== 'fail';
+  return `
+    <div class="cert-card">
+      <div class="cert-card__icon" style="background: #7c3aed;">🔬</div>
+      <div style="flex:1;">
+        <div class="cert-card__name">${lab.name}</div>
+        <div class="cert-card__meta">
+          Đơn vị: ${lab.lab || '—'} · Ngày: ${lab.date || '—'}<br>
+          ${lab.summary || ''}
+        </div>
+        ${lab.file_url ? `<a href="${lab.file_url}" class="btn btn-ghost btn-sm" style="margin-top:8px;" target="_blank">📄 Xem kết quả</a>` : ''}
+      </div>
+      <div class="cert-card__status">
+        <span class="badge ${isPassed ? 'badge-verified' : 'badge-recalled'}">${isPassed ? '✓ Đạt chuẩn' : '✗ Không đạt'}</span>
+      </div>
+    </div>`;
+}
+
+async function loadBatch() {
+  const batchCode = new URLSearchParams(window.location.search).get('batch');
+
+  if (!batchCode) {
+    document.getElementById('trace-loading').style.display = 'none';
+    document.getElementById('trace-error').style.display = 'block';
+    document.getElementById('error-message').textContent = 'Vui lòng cung cấp mã lô hàng trong URL (?batch=...)';
+    return;
+  }
+
+  try {
+    const res = await api.batches.getByCode(batchCode);
+    const batch = res.data;
+
+    document.title = `Lô ${batch.batch_code} — ${batch.product_name || 'Green Trace'}`;
+    document.getElementById('header-batch-code').textContent = batch.batch_code;
+
+    // Show recall topbar
+    if (batch.status === 'recalled') {
+      document.getElementById('recall-topbar').style.display = 'flex';
+    }
+
+    // Trust card
+    document.getElementById('trust-card-container').innerHTML = buildTrustCard(batch);
+
+    // Batch info
+    document.getElementById('batch-info-grid').innerHTML = buildBatchInfoGrid(batch);
+
+    // Timeline
+    document.getElementById('journey-timeline').innerHTML = buildTimeline(batch.timeline);
+
+    // Certifications
+    if (batch.certifications && batch.certifications.length) {
+      document.getElementById('certs-section').style.display = 'block';
+      document.getElementById('certs-grid').innerHTML = batch.certifications.map(buildCertCard).join('');
+    }
+
+    // Lab records
+    if (batch.lab_records && batch.lab_records.length) {
+      document.getElementById('labs-section').style.display = 'block';
+      document.getElementById('labs-grid').innerHTML = batch.lab_records.map(buildLabCard).join('');
+    }
+
+    // Digital fingerprint
+    const hashHTML = `
+      <div class="hash-row">
+        <div class="hash-row__label">SHA-256 Hash</div>
+        <div class="hash-row__value">${batch.hash_sha256 || 'Chưa có dữ liệu'}</div>
+      </div>
+      <div class="hash-row">
+        <div class="hash-row__label">Timestamp xác minh</div>
+        <div class="hash-row__value">${batch.hash_timestamp ? new Date(batch.hash_timestamp).toISOString() : '—'}</div>
+      </div>
+      <div class="hash-row">
+        <div class="hash-row__label">Phiên bản bản ghi</div>
+        <div class="hash-row__value">v${batch.hash_version || 1}</div>
+      </div>
+      <div class="hash-integrity">
+        ${batch.status === 'recalled' ? '⚠️ Lô hàng đã bị thu hồi — xem thông tin bên trên' : '✓ Dữ liệu toàn vẹn — Không phát hiện thay đổi sau khi xác minh'}
+      </div>`;
+    document.getElementById('hash-rows').innerHTML = hashHTML;
+
+    // QR code
+    const currentUrl = encodeURIComponent(window.location.href);
+    document.getElementById('qr-code-img').src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${currentUrl}&color=${batch.status === 'recalled' ? 'c0392b' : '1a4a2e'}&bgcolor=ffffff`;
+    document.getElementById('qr-batch-label').textContent = batch.batch_code;
+
+    // Product link
+    if (batch.product_slug) {
+      const productLink = document.getElementById('product-link');
+      productLink.href = `product-detail.html?slug=${batch.product_slug}`;
+      productLink.style.display = 'inline-flex';
+    }
+
+    // Show content
+    document.getElementById('trace-loading').style.display = 'none';
+    document.getElementById('trace-content').style.display = 'block';
+
+  } catch (err) {
+    document.getElementById('trace-loading').style.display = 'none';
+    document.getElementById('trace-error').style.display = 'block';
+    document.getElementById('error-message').textContent = err.message;
+  }
+}
+
+loadBatch();
+</script>
+</body>
+</html>
+

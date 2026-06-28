@@ -1,0 +1,539 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sản phẩm — Green Trace</title>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/pages/products.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="container navbar__inner">
+    <a href="index.html" class="navbar__logo">
+      <div class="navbar__logo-icon">🌿</div>
+      <span class="navbar__logo-text">Green<span>Trace</span></span>
+    </a>
+
+   <nav class="navbar__nav">
+  <a href="index.html" class="navbar__link">Trang chủ</a>
+  <a href="products.html" class="navbar__link">Sản phẩm</a>
+  <a href="traceability.html?batch=LOT-2024-MO-001" class="navbar__link">Truy xuất</a>
+  <a href="intro.html" class="navbar__link">Lời giới thiệu</a>
+  <a href="contact.html" class="navbar__link">Liên hệ</a>
+  <a href="support.html" class="navbar__link">Hỗ trợ</a>
+</nav>
+
+    <div class="navbar__actions">
+      <a href="cart.html" class="cart-btn">
+        🛒 Giỏ hàng <span class="cart-count" style="display:none">0</span>
+      </a>
+      <button class="navbar__toggle" type="button">☰</button>
+    </div>
+  </div>
+</header>
+
+<div class="navbar__mobile">
+  <a href="index.html" class="navbar__link">Trang chủ</a>
+  <a href="products.html" class="navbar__link">Sản phẩm</a>
+  <a href="traceability.html?batch=LOT-2024-MO-001" class="navbar__link">Truy xuất</a>
+  <a href="intro.html" class="navbar__link">Lời giới thiệu</a>
+  <a href="contact.html" class="navbar__link">Liên hệ</a>
+  <a href="support.html" class="navbar__link">Hỗ trợ</a>
+  <a href="cart.html" class="navbar__link">🛒 Giỏ hàng</a>
+</div>
+
+<main class="products-page">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Trang chủ</a>
+      <span class="breadcrumb__sep">›</span>
+      <span class="breadcrumb__current">Sản phẩm</span>
+    </nav>
+
+    <div class="products-page__inner">
+      <aside class="filter-sidebar">
+        <div class="filter-sidebar__card">
+          <div class="filter-section">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-md);">
+              <span style="font-weight:700;">Bộ lọc</span>
+              <button class="filter-reset" id="reset-filters" type="button">Xóa tất cả</button>
+            </div>
+          </div>
+
+          <div class="filter-section">
+            <div class="filter-section__title">Danh mục</div>
+
+            <label class="filter-checkbox">
+              <input type="checkbox" name="category" value="Mat ong & San pham ong">
+              <span>🍯 Mật ong & Sản phẩm ong</span>
+            </label>
+
+            <label class="filter-checkbox">
+              <input type="checkbox" name="category" value="Tra & Thao moc">
+              <span>🍵 Trà & Thảo mộc</span>
+            </label>
+
+            <label class="filter-checkbox">
+              <input type="checkbox" name="category" value="Gao & Ngu coc">
+              <span>🌾 Gạo & Ngũ cốc</span>
+            </label>
+
+            <label class="filter-checkbox">
+              <input type="checkbox" name="category" value="Ca phe & Do uong">
+              <span>☕ Cà phê & Đồ uống</span>
+            </label>
+
+            <label class="filter-checkbox">
+              <input type="checkbox" name="category" value="Gia vi & Thuc pham kho">
+              <span>🌶️ Gia vị & Thực phẩm khô</span>
+            </label>
+          </div>
+
+          <div class="filter-section">
+            <div class="filter-section__title">Chứng nhận</div>
+
+            <label class="filter-checkbox">
+              <input type="checkbox" name="badge" value="OCOP">
+              <span>⭐ OCOP</span>
+            </label>
+
+            <label class="filter-checkbox">
+              <input type="checkbox" name="badge" value="Organic">
+              <span>🌱 Organic</span>
+            </label>
+
+            <label class="filter-checkbox">
+              <input type="checkbox" name="badge" value="VietGAP">
+              <span>✓ VietGAP</span>
+            </label>
+
+            <label class="filter-checkbox">
+              <input type="checkbox" name="badge" value="Kiểm nghiệm Lab">
+              <span>🔬 Kiểm nghiệm Lab</span>
+            </label>
+          </div>
+        </div>
+      </aside>
+
+      <div>
+        <div class="products-topbar">
+          <div class="search-box">
+            <input
+              type="text"
+              id="search-input"
+              class="form-input"
+              placeholder="Tìm tên sản phẩm, địa danh..."
+              aria-label="Tìm kiếm"
+            >
+            <button id="search-btn" type="button" aria-label="Tìm kiếm">🔍</button>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:var(--space-md);flex-wrap:wrap;">
+            <span class="products-result-count" id="result-count"></span>
+            <select class="sort-select" id="sort-select" aria-label="Sắp xếp">
+              <option value="default">Mặc định</option>
+              <option value="price_asc">Giá tăng dần</option>
+              <option value="price_desc">Giá giảm dần</option>
+              <option value="newest">Mới nhất</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="products-main-grid" id="products-grid">
+          <!-- JS sẽ render danh sách sản phẩm tại đây -->
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <div class="navbar__logo">
+          <div class="navbar__logo-icon">🌿</div>
+          <span class="navbar__logo-text" style="color:#fff;">
+            Green<span style="color:var(--c-accent-warm);">Trace</span>
+          </span>
+        </div>
+        <p class="footer__tagline">Quét một lần – Hiểu trọn hành trình.</p>
+      </div>
+
+      <div>
+        <div class="footer__heading">Danh mục</div>
+        <nav class="footer__links">
+          <a href="products.html">Tất cả sản phẩm</a>
+          <a href="products.html?category=Mat+ong">Mật ong</a>
+          <a href="products.html?category=Tra">Trà thảo mộc</a>
+        </nav>
+      </div>
+
+      <div>
+        <div class="footer__heading">Hỗ trợ</div>
+        <nav class="footer__links">
+          <a href="support.html">Hỗ trợ & Đổi trả</a>
+          <a href="traceability.html?batch=LOT-2024-MO-001">Truy xuất</a>
+        </nav>
+      </div>
+
+      <div>
+        <div class="footer__heading">Liên hệ</div>
+        <div class="footer__contact-item">
+          <span>📧</span>support@greentrace.vn
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <span>© 2024 Green Trace — Dữ liệu mẫu, không dùng cho mục đích thương mại.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/api.js"></script>
+<script src="assets/js/cart.js"></script>
+<script>
+let allProducts = [];
+
+function safeNormalize(value) {
+  return String(value || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd')
+    .replace(/[^\w\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function safeFormatPrice(price) {
+  if (typeof formatPrice === 'function') {
+    return formatPrice(price);
+  }
+
+  return Number(price || 0).toLocaleString('vi-VN') + ' đ';
+}
+
+function safeGetProductEmoji(product) {
+  if (typeof getProductEmoji === 'function') {
+    return getProductEmoji(product.slug);
+  }
+
+  const text = safeNormalize([product.name, product.category, product.slug].join(' '));
+
+  if (text.includes('mat ong')) return '🍯';
+  if (text.includes('tra')) return '🍵';
+  if (text.includes('gao')) return '🌾';
+  if (text.includes('ca phe')) return '☕';
+  if (text.includes('gia vi')) return '🌶️';
+
+  return '📦';
+}
+
+function safeGetProductColor(product) {
+  if (typeof getProductColor === 'function') {
+    return getProductColor(product.slug);
+  }
+
+  const text = safeNormalize([product.name, product.category, product.slug].join(' '));
+
+  if (text.includes('mat ong')) return ['#f59e0b', '#d97706'];
+  if (text.includes('tra')) return ['#22c55e', '#16a34a'];
+  if (text.includes('gao')) return ['#facc15', '#eab308'];
+  if (text.includes('ca phe')) return ['#92400e', '#78350f'];
+  if (text.includes('gia vi')) return ['#ef4444', '#b91c1c'];
+
+  return ['#94a3b8', '#64748b'];
+}
+
+function safeBuildBadgeHTML(badge) {
+  if (typeof buildBadgeHTML === 'function') {
+    return buildBadgeHTML(badge);
+  }
+
+  return `<span class="badge">${badge}</span>`;
+}
+
+function getSelectedValues(name) {
+  return Array.from(document.querySelectorAll('input[name="' + name + '"]:checked'))
+    .map(input => input.value);
+}
+
+function getProductText(product) {
+  return safeNormalize([
+    product.name,
+    product.slug,
+    product.category,
+    product.locality,
+    product.province,
+    product.producer_name,
+    product.description,
+    Array.isArray(product.badges) ? product.badges.join(' ') : ''
+  ].join(' '));
+}
+
+function matchSearch(product, keyword) {
+  if (!keyword) return true;
+
+  return getProductText(product).includes(safeNormalize(keyword));
+}
+
+function matchCategory(product, categories) {
+  if (!categories.length) return true;
+
+  const text = getProductText(product);
+
+  return categories.some(category => {
+    const c = safeNormalize(category);
+
+    if (text.includes(c)) return true;
+
+    if (c.includes('mat ong')) {
+      return text.includes('mat ong') || text.includes('ong') || text.includes('hoa ca phe');
+    }
+
+    if (c.includes('tra')) {
+      return text.includes('tra') || text.includes('thao moc') || text.includes('shan tuyet');
+    }
+
+    if (c.includes('gao')) {
+      return text.includes('gao') || text.includes('ngu coc') || text.includes('st25') || text.includes('seng cu');
+    }
+
+    if (c.includes('ca phe')) {
+      return text.includes('ca phe') || text.includes('do uong') || text.includes('arabica');
+    }
+
+    if (c.includes('gia vi')) {
+      return text.includes('gia vi') || text.includes('thuc pham kho') || text.includes('tieu') || text.includes('ot');
+    }
+
+    return false;
+  });
+}
+
+function matchBadges(product, badges) {
+  if (!badges.length) return true;
+
+  const productBadges = safeNormalize(Array.isArray(product.badges) ? product.badges.join(' ') : '');
+
+  return badges.some(badge => {
+    const b = safeNormalize(badge);
+
+    if (b === 'ocop') return productBadges.includes('ocop');
+    if (b === 'organic') return productBadges.includes('organic');
+    if (b === 'vietgap') return productBadges.includes('vietgap');
+    if (b.includes('kiem nghiem')) {
+      return productBadges.includes('kiem nghiem') || productBadges.includes('lab');
+    }
+
+    return productBadges.includes(b);
+  });
+}
+
+function applyFilters() {
+  const searchInput = document.getElementById('search-input');
+  const sortSelect = document.getElementById('sort-select');
+  const resultCount = document.getElementById('result-count');
+
+  const search = searchInput ? searchInput.value.trim() : '';
+  const sort = sortSelect ? sortSelect.value : 'default';
+
+  const categories = getSelectedValues('category');
+  const badges = getSelectedValues('badge');
+
+  let filtered = allProducts.filter(product => {
+    return (
+      matchSearch(product, search) &&
+      matchCategory(product, categories) &&
+      matchBadges(product, badges)
+    );
+  });
+
+  if (sort === 'price_asc') {
+    filtered.sort((a, b) => Number(a.price || 0) - Number(b.price || 0));
+  }
+
+  if (sort === 'price_desc') {
+    filtered.sort((a, b) => Number(b.price || 0) - Number(a.price || 0));
+  }
+
+  if (sort === 'newest') {
+    filtered.sort((a, b) => Number(b.id || 0) - Number(a.id || 0));
+  }
+
+  if (resultCount) {
+    resultCount.textContent = filtered.length + ' sản phẩm';
+  }
+
+  renderProducts(filtered);
+}
+
+async function loadProducts() {
+  const grid = document.getElementById('products-grid');
+
+  if (!grid) return;
+
+  grid.innerHTML = `
+    <div class="product-card">
+      <div class="product-card__image">
+        <div class="skeleton" style="width:100%;height:220px;border-radius:0;"></div>
+      </div>
+      <div class="product-card__body">
+        <div class="skeleton" style="height:18px;width:80%;margin-bottom:8px;"></div>
+        <div class="skeleton" style="height:14px;width:50%;margin-bottom:16px;"></div>
+        <div class="skeleton" style="height:36px;width:100%;"></div>
+      </div>
+    </div>
+  `;
+
+  try {
+    const res = await api.products.list();
+
+    if (Array.isArray(res)) {
+      allProducts = res;
+    } else if (Array.isArray(res.data)) {
+      allProducts = res.data;
+    } else {
+      allProducts = [];
+    }
+
+    applyFilters();
+  } catch (err) {
+    grid.innerHTML = `
+      <div class="alert alert-warning" style="grid-column:1/-1">
+        <span class="alert__icon">ℹ️</span>
+        <div class="alert__body">Không thể tải sản phẩm: ${err.message}</div>
+      </div>
+    `;
+  }
+}
+
+function renderProducts(products) {
+  const grid = document.getElementById('products-grid');
+
+  if (!grid) return;
+
+  if (!products.length) {
+    grid.innerHTML = `
+      <div class="empty-state" style="grid-column:1/-1">
+        <div class="empty-state__icon">🔍</div>
+        <div class="empty-state__title">Không tìm thấy sản phẩm</div>
+        <div class="empty-state__text">Thử thay đổi bộ lọc hoặc từ khóa tìm kiếm.</div>
+        <button type="button" class="btn btn-outline" onclick="resetFilters()">Xóa bộ lọc</button>
+      </div>
+    `;
+    return;
+  }
+
+  grid.innerHTML = products.map(p => {
+    const emoji = safeGetProductEmoji(p);
+    const colors = safeGetProductColor(p);
+    const c1 = colors[0];
+    const c2 = colors[1];
+    const isRecalled = p.batch_status === 'recalled';
+
+    return `
+      <div class="product-card ${isRecalled ? 'recalled' : ''}">
+        <a href="product-detail.html?slug=${p.slug}" style="display:contents;">
+          <div class="product-card__image">
+            <div
+              class="product-card__image-placeholder"
+              style="background: linear-gradient(135deg, ${c1} 0%, ${c2} 100%)"
+            >${emoji}</div>
+            ${isRecalled ? '<div class="product-card__recalled-overlay">⚠ Đã thu hồi</div>' : ''}
+          </div>
+        </a>
+
+        <div class="product-card__body">
+          <div class="product-card__badges">
+            ${(p.badges || []).slice(0, 3).map(safeBuildBadgeHTML).join('')}
+          </div>
+
+          <a
+            href="product-detail.html?slug=${p.slug}"
+            class="product-card__name"
+            style="display:block;"
+          >${p.name || ''}</a>
+
+          <div class="product-card__locality">📍 ${p.locality || ''}</div>
+
+          <div class="product-card__footer">
+            <div class="product-card__price">
+              ${safeFormatPrice(p.price)} <span>/ ${p.unit || 'sản phẩm'}</span>
+            </div>
+            <a href="product-detail.html?slug=${p.slug}" class="btn btn-outline btn-sm">Chi tiết</a>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function resetFilters() {
+  document.querySelectorAll('input[name="category"], input[name="badge"]').forEach(cb => {
+    cb.checked = false;
+  });
+
+  const searchInput = document.getElementById('search-input');
+  const sortSelect = document.getElementById('sort-select');
+
+  if (searchInput) searchInput.value = '';
+  if (sortSelect) sortSelect.value = 'default';
+
+  applyFilters();
+}
+
+function initFromUrl() {
+  const urlParams = new URLSearchParams(window.location.search);
+  const categoryFromUrl = urlParams.get('category');
+
+  if (!categoryFromUrl) return;
+
+  const target = Array.from(document.querySelectorAll('input[name="category"]')).find(input => {
+    return safeNormalize(input.value).includes(safeNormalize(categoryFromUrl));
+  });
+
+  if (target) target.checked = true;
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  const searchBtn = document.getElementById('search-btn');
+  const searchInput = document.getElementById('search-input');
+  const sortSelect = document.getElementById('sort-select');
+  const resetBtn = document.getElementById('reset-filters');
+
+  if (searchBtn) {
+    searchBtn.addEventListener('click', applyFilters);
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener('input', applyFilters);
+    searchInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') applyFilters();
+    });
+  }
+
+  if (sortSelect) {
+    sortSelect.addEventListener('change', applyFilters);
+  }
+
+  document.querySelectorAll('input[name="category"], input[name="badge"]').forEach(cb => {
+    cb.addEventListener('change', applyFilters);
+  });
+
+  if (resetBtn) {
+    resetBtn.addEventListener('click', resetFilters);
+  }
+
+  initFromUrl();
+  loadProducts();
+});
+</script>
+</body>
+</html>

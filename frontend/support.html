@@ -1,0 +1,208 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hỗ trợ & Đổi trả — Green Trace</title>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/pages/checkout.css">
+</head>
+<body>
+
+
+<header class="navbar">
+  <div class="container navbar__inner">
+    <a href="index.html" class="navbar__logo"><div class="navbar__logo-icon">🌿</div><span class="navbar__logo-text">Green<span>Trace</span></span></a>
+    <nav class="navbar__nav">
+  <a href="index.html" class="navbar__link">Trang chủ</a>
+  <a href="products.html" class="navbar__link">Sản phẩm</a>
+  <a href="traceability.html?batch=LOT-2024-MO-001" class="navbar__link">Truy xuất</a>
+  <a href="intro.html" class="navbar__link">Lời giới thiệu</a>
+  <a href="contact.html" class="navbar__link">Liên hệ</a>
+  <a href="support.html" class="navbar__link">Hỗ trợ</a>
+</nav>
+    <div class="navbar__actions"><a href="cart.html" class="cart-btn">🛒 <span class="cart-count" style="display:none">0</span></a><button class="navbar__toggle">☰</button></div>
+  </div>
+</header>
+<div class="navbar__mobile">
+  <a href="index.html" class="navbar__link">Trang chủ</a>
+  <a href="products.html" class="navbar__link">Sản phẩm</a>
+  <a href="traceability.html?batch=LOT-2024-MO-001" class="navbar__link">Truy xuất</a>
+  <a href="intro.html" class="navbar__link">Lời giới thiệu</a>
+  <a href="contact.html" class="navbar__link">Liên hệ</a>
+  <a href="support.html" class="navbar__link">Hỗ trợ</a>
+  <a href="cart.html" class="navbar__link">🛒 Giỏ hàng</a>
+</div>
+
+<main class="support-page">
+  <div class="container">
+    <nav class="breadcrumb"><a href="index.html">Trang chủ</a><span class="breadcrumb__sep">&rsaquo;</span><span class="breadcrumb__current">Hỗ trợ & Đổi trả</span></nav>
+    <h1 style="font-size:1.75rem;font-weight:700;color:var(--c-primary-dark);margin-bottom:var(--space-xl);">Hỗ trợ & Đổi trả</h1>
+
+    <!-- Success state (shown after submit) -->
+    <div id="success-state" style="display:none;max-width:600px;margin:0 auto;">
+      <div style="text-align:center;padding:var(--space-2xl) var(--space-xl);background:#fff;border-radius:var(--r-lg);box-shadow:var(--shadow-lg);">
+        <div style="font-size:4rem;margin-bottom:var(--space-md);">✅</div>
+        <h2 style="color:var(--c-primary-dark);margin-bottom:var(--space-sm);">Yêu cầu đã được ghi nhận</h2>
+        <p style="color:var(--c-text-muted);margin-bottom:var(--space-md);">Chúng tôi đã nhận được yêu cầu hỗ trợ của bạn và sẽ liên hệ trong vòng 24 giờ làm việc.</p>
+        <div id="request-ref" style="background:var(--c-bg-section);border-radius:var(--r-sm);padding:var(--space-md);margin-bottom:var(--space-xl);font-family:monospace;font-size:1.1rem;color:var(--c-primary);font-weight:600;"></div>
+        <div style="display:flex;gap:var(--space-sm);justify-content:center;flex-wrap:wrap;">
+          <a href="products.html" class="btn btn-primary">Tiếp tục mua sắm</a>
+          <a href="index.html" class="btn btn-ghost">Về trang chủ</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <div id="form-state" class="support-layout">
+      <form id="support-form">
+        <div class="checkout-form-section">
+          <div class="checkout-section-title"><span class="step-num">1</span>Thông tin đơn hàng</div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="order_code">Mã đơn hàng</label>
+              <input type="text" id="order_code" class="form-input" placeholder="GT20240428001">
+              <div class="form-hint">Không bắt buộc nếu chưa có đơn hàng</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="product_name">Tên sản phẩm</label>
+              <input type="text" id="product_name" class="form-input" placeholder="Mật ong Hoa Cà phê...">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reason">Lý do liên hệ <span class="required">*</span></label>
+            <select id="reason" class="form-select" required>
+              <option value="">-- Chọn lý do --</option>
+              <option value="hang-loi">Hàng lỗi / hư hỏng khi nhận</option>
+              <option value="hang-khong-dung-mo-ta">Hàng không đúng mô tả</option>
+              <option value="van-de-chat-luong">Vấn đề về chất lượng sản phẩm</option>
+              <option value="muon-doi-tra">Muốn đổi / trả hàng</option>
+              <option value="lo-bi-thu-hoi">Đã mua lô hàng bị thu hồi</option>
+              <option value="don-hang-chua-nhan">Đơn hàng chưa nhận được</option>
+              <option value="khac">Khác</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="checkout-form-section" style="margin-top:var(--space-lg);">
+          <div class="checkout-section-title"><span class="step-num">2</span>Nội dung yêu cầu</div>
+          <div class="form-group">
+            <label class="form-label" for="content">Mô tả chi tiết <span class="required">*</span></label>
+            <textarea id="content" class="form-textarea" rows="4" placeholder="Mô tả vấn đề bạn gặp phải, kèm theo các thông tin liên quan như ngày mua, trạng thái sản phẩm..." required></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Ảnh minh chứng (tối đa 3 ảnh)</label>
+            <div class="file-upload" onclick="document.getElementById('proof-files').click()">
+              <input type="file" id="proof-files" multiple accept="image/*" onchange="previewFiles(this)">
+              <div class="file-upload__icon">📷</div>
+              <div class="file-upload__text">Click để chọn ảnh hoặc kéo thả vào đây</div>
+              <div class="file-upload__hint">PNG, JPG tối đa 5MB mỗi ảnh</div>
+            </div>
+            <div id="file-preview" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;"></div>
+          </div>
+        </div>
+
+        <div class="checkout-form-section" style="margin-top:var(--space-lg);">
+          <div class="checkout-section-title"><span class="step-num">3</span>Thông tin liên hệ</div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="customer_name">Họ và tên <span class="required">*</span></label>
+              <input type="text" id="customer_name" class="form-input" placeholder="Nguyễn Văn A" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="customer_contact">SĐT hoặc Email <span class="required">*</span></label>
+              <input type="text" id="customer_contact" class="form-input" placeholder="09xxxxxxxx hoặc email@example.com" required>
+            </div>
+          </div>
+        </div>
+
+        <div id="form-error" style="display:none;margin-top:var(--space-md);"></div>
+        <div style="margin-top:var(--space-lg);">
+          <button type="button" class="btn btn-primary btn-lg" onclick="submitSupport()">Gửi yêu cầu hỗ trợ</button>
+        </div>
+      </form>
+
+      <!-- Info sidebar -->
+      <div>
+        <div class="support-info-card">
+          <div class="support-info-card__title">📍 Liên hệ trực tiếp</div>
+          <div class="support-info-item"><span>📧</span><span>support@greentrace.vn</span></div>
+          <div class="support-info-item"><span>📱</span><span>1800-xxxx (miễn phí)</span></div>
+          <div class="support-info-item"><span>⏰</span><span>T2–T7, 8:00–18:00</span></div>
+          <hr class="divider" style="margin: var(--space-md) 0;">
+          <div class="support-info-card__title">📋 Chính sách đổi trả</div>
+          <div class="support-info-item"><span>✓</span><span>Đổi trả trong 7 ngày</span></div>
+          <div class="support-info-item"><span>✓</span><span>Hoàn tiền 100% nếu lô bị thu hồi</span></div>
+          <div class="support-info-item"><span>✓</span><span>Hỗ trợ xử lý trong 1–2 ngày</span></div>
+          <hr class="divider" style="margin: var(--space-md) 0;">
+          <div style="font-size:0.8125rem;color:var(--c-text-muted);">
+            Nếu bạn đã mua sản phẩm từ lô bị thu hồi, bạn sẽ được hoàn tiền đầy đủ mà không cần điều kiện.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer" style="margin-top:var(--space-2xl);">
+  <div class="container"><div class="footer__bottom"><span>© 2024 Green Trace — Prototype MVP.</span></div></div>
+</footer>
+
+<script src="assets/js/api.js"></script>
+<script src="assets/js/cart.js"></script>
+<script>
+function previewFiles(input) {
+  const preview = document.getElementById('file-preview');
+  preview.innerHTML = '';
+  const files = [...input.files].slice(0, 3);
+  files.forEach(file => {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      preview.innerHTML += `<div style="position:relative;">
+        <img src="${e.target.result}" style="width:80px;height:80px;object-fit:cover;border-radius:var(--r-sm);border:1px solid var(--c-border);" alt="Preview">
+      </div>`;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+async function submitSupport() {
+  const errorDiv = document.getElementById('form-error');
+  errorDiv.style.display = 'none';
+
+  const reason  = document.getElementById('reason').value;
+  const content = document.getElementById('content').value.trim();
+  const name    = document.getElementById('customer_name').value.trim();
+  const contact = document.getElementById('customer_contact').value.trim();
+
+  if (!reason || !content || !name || !contact) {
+    errorDiv.innerHTML = `<div class="alert alert-danger"><span class="alert__icon">⚠️</span><div class="alert__body">Vui lòng điền đầy đủ các trường bắt buộc (có dấu *).</div></div>`;
+    errorDiv.style.display = 'block';
+    return;
+  }
+
+  try {
+    await api.support.create({
+      order_code: document.getElementById('order_code').value.trim(),
+      product_name: document.getElementById('product_name').value.trim(),
+      reason,
+      content,
+      customer_name: name,
+      customer_contact: contact,
+    });
+
+    document.getElementById('form-state').style.display = 'none';
+    document.getElementById('success-state').style.display = 'block';
+    document.getElementById('request-ref').textContent = `YC-${Date.now().toString().slice(-8)}`;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } catch (err) {
+    errorDiv.innerHTML = `<div class="alert alert-danger"><span class="alert__icon">⚠️</span><div class="alert__body">${err.message}</div></div>`;
+    errorDiv.style.display = 'block';
+  }
+}
+</script>
+</body>
+</html>
+

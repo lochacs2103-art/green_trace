@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sản phẩm — Admin Green Trace</title>
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/pages/checkout.css">
+</head>
+<body class="admin-body">
+
+
+<div class="admin-layout">
+  <aside class="admin-sidebar">
+    <div class="admin-sidebar__logo"><div class="navbar__logo-icon" style="background:rgba(255,255,255,0.1);">🌿</div><span class="admin-sidebar__logo-text">Green Trace</span></div>
+    <div class="admin-sidebar__section">Quản lý</div>
+    <a href="index.html" class="admin-nav-link">📊 Tổng quan</a>
+    <a href="products.html" class="admin-nav-link active">📦 Sản phẩm</a>
+    <a href="batches.html" class="admin-nav-link">🔖 Lô hàng</a>
+    <a href="orders.html" class="admin-nav-link">🛒 Đơn hàng</a>
+    <a href="support.html" class="admin-nav-link">💬 Hỗ trợ</a>
+    <a href="../index.html" class="admin-nav-link" target="_blank">🌐 Xem website</a>
+    <a href="#" class="admin-nav-link" onclick="doLogout()">🚪 Đăng xuất</a>
+  </aside>
+
+  <main class="admin-main">
+    <div class="admin-topbar">
+      <div class="admin-page-title">Quản lý sản phẩm</div>
+      <div style="font-size:0.875rem;color:var(--c-text-muted);">Ẩn/hiện sản phẩm, cập nhật thông tin</div>
+    </div>
+
+    <div id="products-content">
+      <div style="text-align:center;padding:var(--space-2xl);color:var(--c-text-muted);">Đang tải...</div>
+    </div>
+  </main>
+</div>
+
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/cart.js"></script>
+<script>
+function doLogout() { localStorage.removeItem('gt_admin_token'); window.location.href = 'index.html'; }
+if (!localStorage.getItem('gt_admin_token')) window.location.href = 'index.html';
+
+async function loadProducts() {
+  try {
+    const res = await api.products.adminList();
+    const products = res.data || [];
+
+    document.getElementById('products-content').innerHTML = `
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Sản phẩm</th><th>Danh mục</th><th>Giá</th><th>Lô hiện tại</th><th>Trạng thái lô</th><th>Hiển thị</th><th></th></tr></thead>
+          <tbody>${products.map(p => `
+            <tr>
+              <td>
+                <div style="font-weight:600;">${p.name}</div>
+                <div style="font-size:0.8rem;color:var(--c-text-muted);font-family:monospace;">${p.slug}</div>
+              </td>
+              <td style="font-size:0.875rem;">${p.category || '—'}</td>
+              <td style="font-weight:600;">${formatPrice(p.price)}</td>
+              <td style="font-family:monospace;font-size:0.8125rem;color:var(--c-primary);">${p.batch_code || '—'}</td>
+              <td>${p.batch_status ? buildStatusBadge(p.batch_status) : '<span style="color:var(--c-text-muted);">—</span>'}</td>
+              <td>
+                <label class="toggle-switch">
+                  <input type="checkbox" onchange="toggleProductVisibility(${p.id}, this.checked)" ${p.is_visible ? 'checked' : ''}>
+                  <span class="slider"></span>
+                </label>
+              </td>
+              <td><button class="btn btn-ghost btn-sm" onclick="showProductModal(${p.id})">Sửa</button></td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>`;
+  } catch (err) {
+    document.getElementById('products-content').innerHTML = `<div class="alert alert-warning"><span class="alert__icon">⚠️</span><div class="alert__body">${err.message}</div></div>`;
+  }
+}
+
+async function toggleVisibility(id, isHidden) {
+  try {
+    await api.products.update(id, { is_hidden: isHidden ? 1 : 0 });
+    const t = document.createElement('div');
+    t.style.cssText = 'position:fixed;bottom:24px;right:24px;z-index:4000;background:var(--c-verified);color:#fff;padding:12px 20px;border-radius:var(--r-md);box-shadow:var(--shadow-lg);font-weight:500;';
+    t.textContent = `✓ Đã ${isHidden ? 'ẩn' : 'hiện'} sản phẩm`;
+    document.body.appendChild(t);
+    setTimeout(() => t.remove(), 2500);
+    loadProducts();
+  } catch (err) { alert(err.message); }
+}
+
+loadProducts();
+</script>
+</body>
+</html>
+

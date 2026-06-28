@@ -1,0 +1,454 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi tiết sản phẩm — Green Trace</title>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/pages/product-detail.css">
+</head>
+<body>
+
+
+<header class="navbar">
+  <div class="container navbar__inner">
+    <a href="index.html" class="navbar__logo"><div class="navbar__logo-icon">🌿</div><span class="navbar__logo-text">Green<span>Trace</span></span></a>
+    <nav class="navbar__nav">
+  <a href="index.html" class="navbar__link">Trang chủ</a>
+  <a href="products.html" class="navbar__link">Sản phẩm</a>
+  <a href="traceability.html?batch=LOT-2024-MO-001" class="navbar__link">Truy xuất</a>
+  <a href="intro.html" class="navbar__link">Lời giới thiệu</a>
+  <a href="contact.html" class="navbar__link">Liên hệ</a>
+  <a href="support.html" class="navbar__link">Hỗ trợ</a>
+</nav>
+    <div class="navbar__actions">
+      <a href="cart.html" class="cart-btn">🛒 Giỏ hàng <span class="cart-count" style="display:none">0</span></a>
+      <button class="navbar__toggle" type="button">☰</button>
+    </div>
+  </div>
+</header>
+<div class="navbar__mobile">
+  <a href="index.html" class="navbar__link">Trang chủ</a>
+  <a href="products.html" class="navbar__link">Sản phẩm</a>
+  <a href="traceability.html?batch=LOT-2024-MO-001" class="navbar__link">Truy xuất</a>
+  <a href="intro.html" class="navbar__link">Lời giới thiệu</a>
+  <a href="contact.html" class="navbar__link">Liên hệ</a>
+  <a href="support.html" class="navbar__link">Hỗ trợ</a>
+  <a href="cart.html" class="navbar__link">🛒 Giỏ hàng</a>
+</div>
+
+<main id="main-content">
+  <div class="container" style="padding-top: var(--space-lg);">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="index.html">Trang chủ</a>
+  <span class="breadcrumb__sep">&rsaquo;</span>
+  <a href="products.html">Sản phẩm</a>
+  <span class="breadcrumb__sep">&rsaquo;</span>
+  <span class="breadcrumb__current" id="breadcrumb-name">Đang tải...</span>
+</nav>
+  </div>
+
+  <!-- Recall banner (hidden by default) -->
+  <div id="recall-banner" style="display:none;" class="container" style="padding: 0;">
+    <div class="recall-banner" style="margin-bottom: var(--space-lg);">
+      <div class="recall-banner__title">⚠️ LÔ HÀNG NÀY ĐÃ BỊ THU HỒI</div>
+      <div class="recall-banner__reason" id="recall-reason-text"></div>
+      <div class="recall-banner__action">
+        <a href="support.html" class="btn btn-outline-white btn-sm">Liên hệ hỗ trợ</a>
+        <a id="recall-trace-link" href="#" class="btn btn-outline-white btn-sm">Xem trang thu hồi</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container product-detail">
+    <div class="product-detail__grid" id="product-detail-content">
+      <!-- Loading skeleton -->
+      <div>
+        <div class="skeleton" style="aspect-ratio:4/3;border-radius:var(--r-md);margin-bottom:8px;"></div>
+        <div style="display:flex;gap:8px;">
+          <div class="skeleton" style="width:72px;height:72px;border-radius:var(--r-sm);"></div>
+          <div class="skeleton" style="width:72px;height:72px;border-radius:var(--r-sm);"></div>
+        </div>
+      </div>
+      <div>
+        <div class="skeleton" style="height:36px;width:80%;margin-bottom:12px;"></div>
+        <div class="skeleton" style="height:20px;width:60%;margin-bottom:24px;"></div>
+        <div class="skeleton" style="height:40px;width:40%;margin-bottom:24px;"></div>
+        <div class="skeleton" style="height:80px;width:100%;margin-bottom:16px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="related-section section--alt" style="display:none;" id="related-section">
+    <div class="container">
+      <h3 style="margin-bottom: var(--space-lg);">Sản phẩm liên quan</h3>
+      <div class="related-grid" id="related-grid"></div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand"><div class="navbar__logo"><div class="navbar__logo-icon">🌿</div><span class="navbar__logo-text" style="color:#fff;">Green<span style="color:var(--c-accent-warm);">Trace</span></span></div><p class="footer__tagline">Quét một lần – Hiểu trọn hành trình.</p></div>
+      <div><div class="footer__heading">Sản phẩm</div><nav class="footer__links"><a href="products.html">Tất cả sản phẩm</a></nav></div>
+      <div><div class="footer__heading">Hỗ trợ</div><nav class="footer__links"><a href="support.html">Đổi trả</a><a href="traceability.html?batch=LOT-2024-MO-001">Truy xuất</a></nav></div>
+      <div><div class="footer__heading">Liên hệ</div><div class="footer__contact-item"><span>📧</span>support@greentrace.vn</div></div>
+    </div>
+    <div class="footer__bottom"><span>© 2024 Green Trace — Dữ liệu mẫu.</span></div>
+  </div>
+</footer>
+
+<!-- Toast notification -->
+<div id="toast" style="position:fixed;bottom:24px;right:24px;z-index:3000;transition:all 0.3s ease;transform:translateY(100px);opacity:0;pointer-events:none;"></div>
+
+<script src="assets/js/api.js"></script>
+<script src="assets/js/cart.js"></script>
+<script>
+function safeFormatPrice(value) {
+  if (typeof formatPrice === 'function') {
+    return formatPrice(value);
+  }
+
+  return Number(value || 0).toLocaleString('vi-VN') + ' ₫';
+}
+
+function safeGetProductEmoji(slug) {
+  if (typeof getProductEmoji === 'function') {
+    return getProductEmoji(slug || '');
+  }
+
+  const text = String(slug || '').toLowerCase();
+
+  if (text.includes('mat-ong') || text.includes('ong')) return '🍯';
+  if (text.includes('tra')) return '🍵';
+  if (text.includes('gao')) return '🌾';
+  if (text.includes('ca-phe')) return '☕';
+  if (text.includes('gia-vi')) return '🌶️';
+
+  return '📦';
+}
+
+function safeGetProductColor(slug) {
+  if (typeof getProductColor === 'function') {
+    return getProductColor(slug || '');
+  }
+
+  const text = String(slug || '').toLowerCase();
+
+  if (text.includes('mat-ong') || text.includes('ong')) return ['#f59e0b', '#d97706'];
+  if (text.includes('tra')) return ['#22c55e', '#16a34a'];
+  if (text.includes('gao')) return ['#facc15', '#eab308'];
+  if (text.includes('ca-phe')) return ['#92400e', '#78350f'];
+  if (text.includes('gia-vi')) return ['#ef4444', '#b91c1c'];
+
+  return ['#d1d5db', '#9ca3af'];
+}
+
+function safeBuildBadgeHTML(badge) {
+  if (typeof buildBadgeHTML === 'function') {
+    return buildBadgeHTML(badge);
+  }
+
+  return `<span class="badge">${badge}</span>`;
+}
+
+function safeBuildStatusBadge(status) {
+  if (typeof buildStatusBadge === 'function') {
+    return buildStatusBadge(status || 'pending');
+  }
+
+  const map = {
+    verified: '<span class="badge badge-verified">✓ Đã xác minh</span>',
+    recalled: '<span class="badge badge-recalled">⚠ Đã thu hồi</span>',
+    pending: '<span class="badge badge-pending">Đang xử lý</span>',
+    expired: '<span class="badge badge-expired">Hết hiệu lực</span>'
+  };
+
+  return map[status] || map.pending;
+}
+
+function showToast(msg, type = 'success') {
+  const toast = document.getElementById('toast');
+  const bg = type === 'success'
+    ? 'var(--c-verified)'
+    : type === 'error'
+      ? 'var(--c-warning)'
+      : 'var(--c-primary)';
+
+  toast.innerHTML = `
+    <div style="background:${bg};color:#fff;padding:12px 20px;border-radius:var(--r-md);box-shadow:var(--shadow-lg);font-weight:500;font-size:0.9375rem;max-width:320px;">
+      ${msg}
+    </div>
+  `;
+
+  toast.style.transform = 'translateY(0)';
+  toast.style.opacity = '1';
+
+  setTimeout(() => {
+    toast.style.transform = 'translateY(100px)';
+    toast.style.opacity = '0';
+  }, 3000);
+}
+
+function addProductToCart(product, quantity) {
+  const item = {
+    id: product.id,
+    name: product.name,
+    slug: product.slug,
+    price: product.price,
+    unit: product.unit,
+    batch_code: product.batch_code,
+    batch_status: product.batch_status,
+  };
+
+  if (cart && typeof cart.addItem === 'function') {
+    cart.addItem(item, quantity);
+    return;
+  }
+
+  if (cart && typeof cart.addToCart === 'function') {
+    cart.addToCart(item, quantity);
+    return;
+  }
+
+  throw new Error('Không tìm thấy hàm thêm vào giỏ hàng.');
+}
+
+async function loadProduct() {
+  const slug = new URLSearchParams(window.location.search).get('slug');
+
+  if (!slug) {
+    window.location.href = 'products.html';
+    return;
+  }
+
+  try {
+    const res = await api.products.detail(slug);
+    const p = res.data || res;
+
+    document.title = `${p.name} — Green Trace`;
+    document.getElementById('breadcrumb-name').textContent = p.name;
+
+    const isRecalled = p.batch_status === 'recalled';
+    const emoji = safeGetProductEmoji(p.slug);
+    const colors = safeGetProductColor(p.slug);
+    const c1 = colors[0];
+    const c2 = colors[1];
+
+    if (isRecalled) {
+      document.getElementById('recall-banner').style.display = 'block';
+      document.getElementById('recall-reason-text').textContent = p.recall_reason || 'Lô hàng này đã bị thu hồi.';
+      document.getElementById('recall-trace-link').href = `traceability.html?batch=${p.batch_code}`;
+    }
+
+    const certListHTML = (p.certifications || []).map(c => {
+      return `
+        <div style="display:flex;align-items:center;gap:6px;font-size:0.875rem;margin-bottom:4px;">
+          <span style="color:var(--c-verified);">✓</span>
+          <span>${c.name} <span style="color:var(--c-text-muted);">(${c.status === 'valid' ? 'Còn hiệu lực' : 'Hết hạn'})</span></span>
+        </div>
+      `;
+    }).join('');
+
+    document.getElementById('product-detail-content').innerHTML = `
+      <div class="product-gallery">
+        <div class="product-gallery__main">
+          <div
+            class="product-gallery__main-img"
+            style="background:linear-gradient(135deg, ${c1} 0%, ${c2} 100%);"
+          >${emoji}</div>
+        </div>
+
+        <div class="product-gallery__thumbs">
+          <div
+            class="product-gallery__thumb active"
+            style="background:linear-gradient(135deg, ${c1} 0%, ${c2} 100%);"
+          >${emoji}</div>
+
+          <div class="product-gallery__thumb" style="background:var(--c-bg-section);font-size:1.5rem;">🌿</div>
+          <div class="product-gallery__thumb" style="background:var(--c-bg-section);font-size:1.5rem;">📍</div>
+        </div>
+      </div>
+
+      <div class="product-info">
+        <div class="product-info__badges">
+          ${(p.badges || []).map(safeBuildBadgeHTML).join('')}
+        </div>
+
+        <h1 class="product-info__name">${p.name}</h1>
+
+        <div class="product-info__meta">
+          <div class="product-info__meta-item">
+            📍 <a href="products.html?category=${encodeURIComponent(p.category || '')}" style="color:var(--c-accent);font-weight:500;">${p.locality || ''}</a>
+          </div>
+
+          ${p.producer_name ? `<div class="product-info__meta-item">🏭 ${p.producer_name}</div>` : ''}
+
+          <div class="product-info__meta-item">
+            ${safeBuildStatusBadge(p.batch_status || 'pending')}
+          </div>
+        </div>
+
+        <div class="product-info__price">${safeFormatPrice(p.price)}</div>
+        <div class="product-info__unit">/ ${p.unit || 'sản phẩm'}</div>
+        <div class="product-info__desc">${p.description || ''}</div>
+
+        ${p.batch_code ? `
+          <div class="batch-box">
+            <div class="batch-box__header">
+              <span class="batch-box__title">🔖 Thông tin lô hàng</span>
+              ${safeBuildStatusBadge(p.batch_status || 'pending')}
+            </div>
+
+            <dl class="batch-box__rows">
+              <div class="batch-box__row">
+                <dt>Mã lô:</dt>
+                <dd><code>${p.batch_code}</code></dd>
+              </div>
+
+              ${p.harvest_date ? `
+                <div class="batch-box__row">
+                  <dt>Ngày thu hoạch:</dt>
+                  <dd>${new Date(p.harvest_date).toLocaleDateString('vi-VN')}</dd>
+                </div>
+              ` : ''}
+
+              ${p.production_date ? `
+                <div class="batch-box__row">
+                  <dt>Ngày sản xuất:</dt>
+                  <dd>${new Date(p.production_date).toLocaleDateString('vi-VN')}</dd>
+                </div>
+              ` : ''}
+
+              ${p.expiry_date ? `
+                <div class="batch-box__row">
+                  <dt>Hạn sử dụng:</dt>
+                  <dd>${new Date(p.expiry_date).toLocaleDateString('vi-VN')}</dd>
+                </div>
+              ` : ''}
+            </dl>
+          </div>
+        ` : ''}
+
+        ${certListHTML ? `
+          <div style="margin-bottom: var(--space-md);">
+            <div style="font-size:0.8125rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--c-text-muted);margin-bottom:8px;">
+              📋 Chứng nhận
+            </div>
+            ${certListHTML}
+          </div>
+        ` : ''}
+
+        <div class="product-info__quantity">
+          <label style="font-size:0.875rem;font-weight:600;">Số lượng:</label>
+          <button class="qty-btn" id="qty-minus" type="button" aria-label="Giảm">&minus;</button>
+          <input type="number" class="qty-input" id="qty-input" value="1" min="1" max="99" aria-label="Số lượng">
+          <button class="qty-btn" id="qty-plus" type="button" aria-label="Tăng">+</button>
+        </div>
+
+        <div class="product-info__actions">
+          ${isRecalled
+            ? `<button class="btn btn-danger btn-block" disabled>⚠️ Không thể mua — Lô hàng đã thu hồi</button>`
+            : `<button class="btn btn-primary btn-lg btn-block" id="add-to-cart-btn">🛒 Thêm vào giỏ hàng</button>`
+          }
+
+          ${p.batch_code ? `
+            <a href="traceability.html?batch=${p.batch_code}" class="btn btn-outline btn-block">
+              🔍 Xem truy xuất nguồn gốc
+            </a>
+          ` : ''}
+        </div>
+      </div>
+    `;
+
+    const qtyInput = document.getElementById('qty-input');
+
+    document.getElementById('qty-minus')?.addEventListener('click', () => {
+      const currentValue = parseInt(qtyInput.value, 10) || 1;
+
+      if (currentValue > 1) {
+        qtyInput.value = currentValue - 1;
+      }
+    });
+
+    document.getElementById('qty-plus')?.addEventListener('click', () => {
+      const currentValue = parseInt(qtyInput.value, 10) || 1;
+      qtyInput.value = Math.min(currentValue + 1, 99);
+    });
+
+    document.getElementById('add-to-cart-btn')?.addEventListener('click', () => {
+      try {
+        const quantity = parseInt(qtyInput.value, 10) || 1;
+        addProductToCart(p, quantity);
+        showToast(`✓ Đã thêm "${p.name}" vào giỏ hàng`);
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    });
+
+    loadRelated(p.category, p.slug);
+  } catch (err) {
+    document.getElementById('product-detail-content').innerHTML = `
+      <div class="alert alert-warning" style="grid-column:1/-1">
+        <span class="alert__icon">⚠️</span>
+        <div class="alert__body">${err.message}</div>
+      </div>
+    `;
+  }
+}
+
+async function loadRelated(category, currentSlug) {
+  try {
+    const res = await api.products.list({ limit: 5 });
+    const products = Array.isArray(res) ? res : (res.data || []);
+    const related = products.filter(p => p.slug !== currentSlug).slice(0, 4);
+
+    if (!related.length) return;
+
+    document.getElementById('related-section').style.display = 'block';
+
+    document.getElementById('related-grid').innerHTML = related.map(p => {
+      const emoji = safeGetProductEmoji(p.slug);
+      const colors = safeGetProductColor(p.slug);
+      const c1 = colors[0];
+      const c2 = colors[1];
+
+      return `
+        <div class="product-card">
+          <a href="product-detail.html?slug=${p.slug}" style="display:contents;">
+            <div class="product-card__image">
+              <div
+                class="product-card__image-placeholder"
+                style="background: linear-gradient(135deg, ${c1} 0%, ${c2} 100%)"
+              >${emoji}</div>
+            </div>
+          </a>
+
+          <div class="product-card__body">
+            <div class="product-card__badges">
+              ${(p.badges || []).slice(0, 1).map(safeBuildBadgeHTML).join('')}
+            </div>
+
+            <a href="product-detail.html?slug=${p.slug}" class="product-card__name" style="display:block;">
+              ${p.name}
+            </a>
+
+            <div class="product-card__footer">
+              <div class="product-card__price">${safeFormatPrice(p.price)}</div>
+              <a href="product-detail.html?slug=${p.slug}" class="btn btn-outline btn-sm">Chi tiết</a>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  } catch (e) {}
+}
+
+loadProduct();
+</script>
+</body>
+</html>
+

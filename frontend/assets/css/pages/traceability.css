@@ -1,0 +1,231 @@
+/* ═══════════════════════════════════════════════
+   Green Trace — Traceability Page
+   ═══════════════════════════════════════════════ */
+
+.trace-page { background: var(--c-bg); }
+
+/* Recall top bar */
+.recall-topbar {
+  background: var(--c-warning);
+  color: #fff;
+  text-align: center;
+  padding: 12px var(--space-lg);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+}
+
+.trace-header {
+  background: var(--c-primary-dark);
+  color: rgba(255,255,255,0.85);
+  padding: var(--space-lg) 0;
+}
+.trace-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+.trace-header__logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.05rem;
+  text-decoration: none;
+}
+.trace-header__info {
+  font-size: 0.8125rem;
+  color: rgba(255,255,255,0.5);
+  text-align: right;
+}
+
+/* ── Main layout ─────────────────────────────── */
+.trace-layout {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: var(--space-2xl) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xl);
+}
+
+/* ── Section block ──────────────────────────── */
+.trace-section {
+  background: var(--c-bg-card);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.trace-section__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-lg) var(--space-xl);
+  border-bottom: 1px solid var(--c-border-light);
+  background: var(--c-bg-section);
+}
+.trace-section__icon {
+  width: 40px; height: 40px;
+  border-radius: var(--r-sm);
+  background: var(--c-primary);
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+.trace-section__title { font-size: 1.05rem; font-weight: 700; color: var(--c-primary-dark); }
+.trace-section__sub   { font-size: 0.8125rem; color: var(--c-text-muted); }
+
+.trace-section__body { padding: var(--space-xl); }
+
+/* ── Batch info table ──────────────────────── */
+.batch-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md) var(--space-xl);
+}
+.batch-info-item {}
+.batch-info-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--c-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-bottom: 3px;
+}
+.batch-info-value {
+  font-size: 0.9375rem;
+  color: var(--c-text);
+  font-weight: 500;
+}
+.batch-info-value code {
+  font-family: 'Courier New', monospace;
+  font-size: 0.9em;
+  background: var(--c-bg-section);
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: var(--c-primary);
+}
+
+/* ── Cert/Lab grid ─────────────────────────── */
+.cert-grid { display: flex; flex-direction: column; gap: var(--space-md); }
+
+/* ── Hash section ──────────────────────────── */
+.fingerprint-section {
+  background: var(--c-primary-dark);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+.fingerprint-section__header {
+  padding: var(--space-lg) var(--space-xl);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+.fingerprint-section__icon {
+  width: 40px; height: 40px;
+  border-radius: var(--r-sm);
+  background: rgba(255,255,255,0.1);
+  color: #a7f3d0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+.fingerprint-section__title { font-size: 1.05rem; font-weight: 700; color: #fff; }
+.fingerprint-section__sub   { font-size: 0.8125rem; color: rgba(255,255,255,0.5); }
+
+.fingerprint-section__body { padding: var(--space-xl); }
+
+.hash-rows { display: flex; flex-direction: column; gap: var(--space-md); }
+.hash-row {}
+.hash-row__label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--c-secondary-light);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 3px;
+}
+.hash-row__value {
+  font-family: 'Courier New', monospace;
+  font-size: 0.875rem;
+  color: #e2fde8;
+  word-break: break-all;
+  background: rgba(255,255,255,0.04);
+  padding: 8px 12px;
+  border-radius: var(--r-sm);
+  border-left: 2px solid var(--c-secondary);
+}
+
+.hash-integrity {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-lg);
+  background: rgba(22, 163, 74, 0.1);
+  border: 1px solid rgba(22, 163, 74, 0.2);
+  border-radius: var(--r-sm);
+  color: #86efac;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  margin-top: var(--space-md);
+}
+
+.hash-explanation {
+  margin-top: var(--space-lg);
+  padding: var(--space-md) var(--space-lg);
+  background: rgba(255,255,255,0.04);
+  border-radius: var(--r-sm);
+  color: rgba(255,255,255,0.55);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+}
+.hash-explanation strong { color: rgba(255,255,255,0.75); }
+
+/* ── QR section ───────────────────────────── */
+.qr-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-xl);
+  border: 2px dashed var(--c-border);
+  border-radius: var(--r-md);
+  text-align: center;
+}
+.qr-display img { border-radius: var(--r-sm); }
+.qr-display__label { font-size: 0.875rem; color: var(--c-text-muted); }
+
+/* ── Loading / Error state ─────────────────── */
+.trace-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-3xl);
+  gap: var(--space-md);
+  color: var(--c-text-muted);
+}
+.trace-loading__spinner {
+  width: 40px; height: 40px;
+  border: 3px solid var(--c-border);
+  border-top-color: var(--c-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 600px) {
+  .batch-info-grid { grid-template-columns: 1fr; }
+  .trace-section__body { padding: var(--space-md); }
+  .trace-layout { padding: var(--space-md); gap: var(--space-lg); }
+}

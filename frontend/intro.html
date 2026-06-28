@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lời giới thiệu — Green Trace</title>
+  <meta name="description" content="Lời giới thiệu về Green Trace — nền tảng thương mại điện tử nông sản có truy xuất nguồn gốc theo từng lô.">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+
+  <style>
+    .intro-page {
+      background: var(--c-bg);
+      padding: var(--space-xl) 0 var(--space-2xl);
+    }
+
+    .intro-hero {
+      background: linear-gradient(135deg, #0f3d25 0%, #1f6b45 100%);
+      color: #fff;
+      border-radius: var(--r-xl);
+      padding: clamp(32px, 6vw, 72px);
+      margin-bottom: var(--space-2xl);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .intro-hero::after {
+      content: "🌿";
+      position: absolute;
+      right: 48px;
+      bottom: 24px;
+      font-size: 8rem;
+      opacity: 0.12;
+    }
+
+    .intro-eyebrow {
+      color: #f7c873;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      margin-bottom: var(--space-sm);
+    }
+
+    .intro-hero h1 {
+      font-size: clamp(2rem, 5vw, 4rem);
+      line-height: 1.08;
+      max-width: 760px;
+      margin-bottom: var(--space-md);
+    }
+
+    .intro-hero p {
+      max-width: 720px;
+      color: rgba(255,255,255,0.82);
+      font-size: 1.08rem;
+      line-height: 1.8;
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .intro-card {
+      background: #fff;
+      border: 1px solid var(--c-border);
+      border-radius: var(--r-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .intro-card h2 {
+      color: var(--c-primary-dark);
+      font-size: 1.5rem;
+      margin-bottom: var(--space-md);
+    }
+
+    .intro-card p {
+      color: var(--c-text-muted);
+      line-height: 1.8;
+      margin-bottom: var(--space-md);
+    }
+
+    .intro-list {
+      display: grid;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .intro-list-item {
+      display: grid;
+      grid-template-columns: 40px 1fr;
+      gap: var(--space-md);
+      align-items: start;
+      padding: var(--space-md);
+      background: var(--c-bg-section);
+      border-radius: var(--r-md);
+      border: 1px solid var(--c-border);
+    }
+
+    .intro-list-icon {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 999px;
+      background: #e7f6ed;
+      color: var(--c-primary);
+      font-weight: 700;
+    }
+
+    .intro-list-title {
+      font-weight: 700;
+      color: var(--c-primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .intro-list-text {
+      color: var(--c-text-muted);
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    .intro-stats {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .intro-stat {
+      background: #fff;
+      border: 1px solid var(--c-border);
+      border-radius: var(--r-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .intro-stat-number {
+      font-size: 2rem;
+      color: var(--c-primary);
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .intro-stat-label {
+      color: var(--c-text-muted);
+      line-height: 1.5;
+    }
+
+    .intro-section {
+      margin-top: var(--space-2xl);
+      background: #fff;
+      border: 1px solid var(--c-border);
+      border-radius: var(--r-xl);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .intro-section h2 {
+      color: var(--c-primary-dark);
+      margin-bottom: var(--space-md);
+      font-size: 1.6rem;
+    }
+
+    .intro-section p {
+      color: var(--c-text-muted);
+      line-height: 1.8;
+      margin-bottom: var(--space-md);
+    }
+
+    .intro-cta {
+      margin-top: var(--space-2xl);
+      background: #fff7e6;
+      border: 1px solid #f4d58d;
+      border-radius: var(--r-xl);
+      padding: var(--space-xl);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-lg);
+      flex-wrap: wrap;
+    }
+
+    .intro-cta h2 {
+      color: var(--c-primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .intro-cta p {
+      color: var(--c-text-muted);
+    }
+
+    @media (max-width: 860px) {
+      .intro-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .intro-hero::after {
+        right: 16px;
+        bottom: 8px;
+        font-size: 5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<header class="navbar">
+  <div class="container navbar__inner">
+    <a href="index.html" class="navbar__logo">
+      <div class="navbar__logo-icon">🌿</div>
+      <span class="navbar__logo-text">Green<span>Trace</span></span>
+    </a>
+
+    <nav class="navbar__nav">
+  <a href="index.html" class="navbar__link">Trang chủ</a>
+  <a href="products.html" class="navbar__link">Sản phẩm</a>
+  <a href="traceability.html?batch=LOT-2024-MO-001" class="navbar__link">Truy xuất</a>
+  <a href="intro.html" class="navbar__link">Lời giới thiệu</a>
+  <a href="contact.html" class="navbar__link">Liên hệ</a>
+  <a href="support.html" class="navbar__link">Hỗ trợ</a>
+</nav>
+
+    <div class="navbar__actions">
+      <a href="cart.html" class="cart-btn">
+        🛒 Giỏ hàng <span class="cart-count" style="display:none">0</span>
+      </a>
+      <button class="navbar__toggle" type="button">☰</button>
+    </div>
+  </div>
+</header>
+
+<div class="navbar__mobile">
+  <a href="index.html" class="navbar__link">Trang chủ</a>
+  <a href="products.html" class="navbar__link">Sản phẩm</a>
+  <a href="traceability.html?batch=LOT-2024-MO-001" class="navbar__link">Truy xuất</a>
+  <a href="intro.html" class="navbar__link active">Lời giới thiệu</a>
+  <a href="contact.html" class="navbar__link">Liên hệ</a>
+  <a href="support.html" class="navbar__link">Hỗ trợ</a>
+  <a href="cart.html" class="navbar__link">🛒 Giỏ hàng</a>
+</div>
+
+<main class="intro-page">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Trang chủ</a>
+      <span class="breadcrumb__sep">&rsaquo;</span>
+      <span class="breadcrumb__current">Lời giới thiệu</span>
+    </nav>
+
+    <section class="intro-hero">
+      <div class="intro-eyebrow">Green Trace</div>
+      <h1>Quét một lần, hiểu trọn hành trình sản phẩm.</h1>
+      <p>
+        Green Trace là nền tảng thương mại điện tử dành cho nông sản OCOP, đặc sản vùng miền,
+        sản phẩm hữu cơ và thực phẩm có hồ sơ xác minh. Chúng tôi giúp người mua không chỉ
+        nhìn thấy sản phẩm, mà còn hiểu được nguồn gốc, lô hàng, chứng nhận và hành trình phía sau.
+      </p>
+    </section>
+
+    <section class="intro-grid">
+      <div class="intro-card">
+        <h2>Vì sao Green Trace ra đời?</h2>
+        <p>
+          Khi mua thực phẩm trực tuyến, khách hàng thường chỉ dựa vào hình ảnh, mô tả và lời quảng cáo.
+          Điều đó khiến việc kiểm tra nguồn gốc, chứng nhận, ngày sản xuất hay tình trạng lô hàng trở nên khó khăn.
+        </p>
+        <p>
+          Green Trace được xây dựng để giải quyết vấn đề đó bằng một trải nghiệm đơn giản:
+          mỗi lô sản phẩm có một trang truy xuất riêng, mở bằng mã QR, hiển thị thông tin rõ ràng và dễ hiểu.
+        </p>
+
+        <div class="intro-list">
+          <div class="intro-list-item">
+            <div class="intro-list-icon">1</div>
+            <div>
+              <div class="intro-list-title">Truy xuất theo từng lô</div>
+              <div class="intro-list-text">Không chỉ xem thông tin chung của sản phẩm, khách hàng có thể xem đúng lô đang bán.</div>
+            </div>
+          </div>
+
+          <div class="intro-list-item">
+            <div class="intro-list-icon">2</div>
+            <div>
+              <div class="intro-list-title">Hồ sơ xác minh rõ ràng</div>
+              <div class="intro-list-text">Thông tin nhà sản xuất, chứng nhận, kiểm nghiệm và timeline được trình bày tập trung.</div>
+            </div>
+          </div>
+
+          <div class="intro-list-item">
+            <div class="intro-list-icon">3</div>
+            <div>
+              <div class="intro-list-title">Cảnh báo lô có vấn đề</div>
+              <div class="intro-list-text">Nếu một lô bị thu hồi, hệ thống hiển thị cảnh báo và khóa thao tác mua hàng.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="intro-stats">
+        <div class="intro-stat">
+          <div class="intro-stat-number">QR</div>
+          <div class="intro-stat-label">Mỗi lô có mã QR mở trực tiếp trang truy xuất nguồn gốc.</div>
+        </div>
+
+        <div class="intro-stat">
+          <div class="intro-stat-number">Hash</div>
+          <div class="intro-stat-label">Hồ sơ có mã băm và timestamp để mô phỏng dấu vết số trong MVP.</div>
+        </div>
+
+        <div class="intro-stat">
+          <div class="intro-stat-number">OCOP</div>
+          <div class="intro-stat-label">Tập trung vào nông sản Việt, đặc sản vùng miền và sản phẩm có chứng nhận.</div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="intro-section">
+      <h2>Green Trace không chỉ là một website bán hàng</h2>
+      <p>
+        Green Trace kết hợp trải nghiệm mua sắm với khả năng kiểm tra hồ sơ sản phẩm.
+        Người mua có thể xem sản phẩm, thêm vào giỏ, thanh toán mô phỏng và đồng thời kiểm tra nguồn gốc lô hàng.
+      </p>
+      <p>
+        Với MVP hiện tại, hệ thống tập trung vào tính trình diễn: sản phẩm mẫu, lô hàng mẫu,
+        trang truy xuất QR, trạng thái xác minh, trạng thái thu hồi và khu vực quản trị cơ bản.
+      </p>
+    </section>
+
+    <section class="intro-section">
+      <h2>Cam kết minh bạch trong bản MVP</h2>
+      <p>
+        Các dữ liệu trên website là dữ liệu mẫu phục vụ prototype. Green Trace không tuyên bố sản phẩm an toàn tuyệt đối
+        và không khẳng định blockchain production nếu chưa triển khai thật.
+      </p>
+      <p>
+        Mục tiêu của bản MVP là giúp người xem hiểu được ý tưởng cốt lõi:
+        mua nông sản có hồ sơ, kiểm tra bằng QR và phân biệt rõ giữa lô hợp lệ với lô bị thu hồi.
+      </p>
+    </section>
+
+    <section class="intro-cta">
+      <div>
+        <h2>Bắt đầu khám phá Green Trace</h2>
+        <p>Xem danh sách sản phẩm mẫu hoặc mở trang truy xuất nguồn gốc của lô demo.</p>
+      </div>
+      <div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;">
+        <a href="products.html" class="btn btn-primary">Khám phá sản phẩm</a>
+        <a href="traceability.html?batch=LOT-2024-MO-001" class="btn btn-outline">Xem truy xuất</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <div class="navbar__logo">
+          <div class="navbar__logo-icon">🌿</div>
+          <span class="navbar__logo-text" style="color:#fff;">
+            Green<span style="color:var(--c-accent-warm);">Trace</span>
+          </span>
+        </div>
+        <p class="footer__tagline">Quét một lần – Hiểu trọn hành trình.</p>
+      </div>
+
+      <div>
+        <div class="footer__heading">Điều hướng</div>
+        <nav class="footer__links">
+          <a href="products.html">Sản phẩm</a>
+          <a href="intro.html">Lời giới thiệu</a>
+          <a href="contact.html">Liên hệ</a>
+        </nav>
+      </div>
+
+      <div>
+        <div class="footer__heading">Hỗ trợ</div>
+        <nav class="footer__links">
+          <a href="support.html">Hỗ trợ & Đổi trả</a>
+          <a href="traceability.html?batch=LOT-2024-MO-001">Truy xuất</a>
+        </nav>
+      </div>
+
+      <div>
+        <div class="footer__heading">Liên hệ</div>
+        <div class="footer__contact-item"><span>📧</span>support@greentrace.vn</div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <span>© 2024 Green Trace — Dữ liệu mẫu, không dùng cho mục đích thương mại.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.querySelector('.navbar__toggle')?.addEventListener('click', function () {
+  document.querySelector('.navbar__mobile')?.classList.toggle('open');
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lô hàng — Admin Green Trace</title>
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/pages/checkout.css">
+</head>
+<body class="admin-body">
+
+
+<div class="admin-layout">
+  <aside class="admin-sidebar">
+    <div class="admin-sidebar__logo"><div class="navbar__logo-icon" style="background:rgba(255,255,255,0.1);">🌿</div><span class="admin-sidebar__logo-text">Green Trace</span></div>
+    <div class="admin-sidebar__section">Quản lý</div>
+    <a href="index.html" class="admin-nav-link">📊 Tổng quan</a>
+    <a href="products.html" class="admin-nav-link">📦 Sản phẩm</a>
+    <a href="batches.html" class="admin-nav-link active">🔖 Lô hàng</a>
+    <a href="orders.html" class="admin-nav-link">🛒 Đơn hàng</a>
+    <a href="support.html" class="admin-nav-link">💬 Hỗ trợ</a>
+    <a href="../index.html" class="admin-nav-link" target="_blank">🌐 Xem website</a>
+    <a href="#" class="admin-nav-link" onclick="doLogout()">🚪 Đăng xuất</a>
+  </aside>
+
+  <main class="admin-main">
+    <div class="admin-topbar">
+      <div class="admin-page-title">Quản lý lô hàng</div>
+      <div style="font-size:0.875rem;color:var(--c-text-muted);">Cập nhật trạng thái và thông tin lô hàng</div>
+    </div>
+
+    <div class="alert alert-info" style="margin-bottom:var(--space-lg);">
+      <span class="alert__icon">🔖</span>
+      <div class="alert__body">
+        Thay đổi trạng thái lô hàng sẽ ảnh hưởng ngay đến trang truy xuất QR. Lô có trạng thái <strong>Đã thu hồi</strong> sẽ hiển thị cảnh báo đỏ và khóa chức năng mua hàng.
+      </div>
+    </div>
+
+    <div id="batches-content">
+      <div style="text-align:center;padding:var(--space-2xl);color:var(--c-text-muted);">Đang tải...</div>
+    </div>
+  </main>
+</div>
+
+<!-- Status update modal -->
+<div class="modal-overlay" id="batch-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="modal-batch-title">Cập nhật lô hàng</h3>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div id="modal-batch-body">
+      <div class="form-group">
+        <label class="form-label">Trạng thái mới</label>
+        <select class="form-select" id="modal-new-status">
+          <option value="draft">📝 Bản nháp</option>
+          <option value="pending">⏳ Đang xử lý</option>
+          <option value="verified">✅ Đã xác minh</option>
+          <option value="expired">⌛ Hết hiệu lực</option>
+          <option value="recalled">⚠️ Thu hồi</option>
+        </select>
+      </div>
+      <div class="form-group" id="recall-reason-group" style="display:none;">
+        <label class="form-label">Lý do thu hồi <span class="required">*</span></label>
+        <textarea class="form-textarea" id="modal-recall-reason" rows="3" placeholder="Mô tả lý do thu hồi lô hàng..."></textarea>
+      </div>
+      <div style="margin-top:var(--space-lg);display:flex;gap:var(--space-sm);">
+        <button class="btn btn-primary" onclick="confirmStatusUpdate()">Lưu thay đổi</button>
+        <button class="btn btn-ghost" onclick="closeModal()">Hủy</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/cart.js"></script>
+<script>
+let currentBatchId = null;
+
+function doLogout() { localStorage.removeItem('gt_admin_token'); window.location.href = 'index.html'; }
+function closeModal() { document.getElementById('batch-modal').classList.remove('active'); }
+
+if (!localStorage.getItem('gt_admin_token')) window.location.href = 'index.html';
+
+document.getElementById('modal-new-status').addEventListener('change', (e) => {
+  document.getElementById('recall-reason-group').style.display = e.target.value === 'recalled' ? 'block' : 'none';
+});
+document.getElementById('batch-modal').addEventListener('click', (e) => { if (e.target === e.currentTarget) closeModal(); });
+
+async function loadBatches() {
+  try {
+    const res = await api.batches.list();
+    const batches = res.data || [];
+
+    if (!batches.length) {
+      document.getElementById('batches-content').innerHTML = `<div class="empty-state"><div class="empty-state__icon">🔖</div><div class="empty-state__title">Chưa có lô hàng</div></div>`;
+      return;
+    }
+
+    document.getElementById('batches-content').innerHTML = `
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Mã lô</th><th>Sản phẩm</th><th>Nhà sản xuất</th><th>Ngày SX</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+          <tbody>${batches.map(b => `
+            <tr>
+              <td style="font-family:monospace;font-weight:600;color:var(--c-primary);font-size:0.875rem;">${b.batch_code}</td>
+              <td>${b.product_name || '—'}</td>
+              <td style="font-size:0.8125rem;color:var(--c-text-muted);">${b.producer_name || '—'}</td>
+              <td style="font-size:0.8125rem;">${b.production_date ? new Date(b.production_date).toLocaleDateString('vi-VN') : '—'}</td>
+              <td>${buildStatusBadge(b.status)}</td>
+              <td style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button class="btn btn-outline btn-sm" onclick="openStatusModal(${b.id}, '${b.batch_code}', '${b.status}')">Đổi trạng thái</button>
+                <a href="../traceability.html?batch=${b.batch_code}" target="_blank" class="btn btn-ghost btn-sm">🔍 Xem QR</a>
+              </td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>`;
+  } catch (err) {
+    document.getElementById('batches-content').innerHTML = `<div class="alert alert-warning"><span class="alert__icon">⚠️</span><div class="alert__body">${err.message}</div></div>`;
+  }
+}
+
+function openStatusModal(id, code, currentStatus) {
+  currentBatchId = id;
+  document.getElementById('modal-batch-title').textContent = `Cập nhật lô: ${code}`;
+  document.getElementById('modal-new-status').value = currentStatus;
+  document.getElementById('recall-reason-group').style.display = currentStatus === 'recalled' ? 'block' : 'none';
+  document.getElementById('modal-recall-reason').value = '';
+  document.getElementById('batch-modal').classList.add('active');
+}
+
+async function confirmStatusUpdate() {
+  const newStatus = document.getElementById('modal-new-status').value;
+  const recallReason = document.getElementById('modal-recall-reason').value.trim();
+
+  if (newStatus === 'recalled' && !recallReason) {
+    alert('Vui lòng nhập lý do thu hồi lô hàng.');
+    return;
+  }
+
+  try {
+    const updateData = { status: newStatus };
+    if (newStatus === 'recalled') {
+      updateData.recall_reason = recallReason;
+      updateData.recall_date = new Date().toISOString().split('T')[0];
+    }
+    await api.batches.update(currentBatchId, updateData);
+    showToast('✓ Cập nhật trạng thái lô hàng thành công');
+    closeModal();
+    loadBatches();
+  } catch (err) {
+    showToast(err.message, 'error');
+  }
+}
+
+function showToast(msg, type = 'success') {
+  const existing = document.getElementById('admin-toast');
+  if (existing) existing.remove();
+  const t = document.createElement('div');
+  t.id = 'admin-toast';
+  t.style.cssText = `position:fixed;bottom:24px;right:24px;z-index:4000;background:${type==='error'?'var(--c-warning)':'var(--c-verified)'};color:#fff;padding:12px 20px;border-radius:var(--r-md);box-shadow:var(--shadow-lg);font-weight:500;`;
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 3000);
+}
+
+loadBatches();
+</script>
+</body>
+</html>
+

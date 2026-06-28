@@ -1,0 +1,172 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đặt hàng thành công — Green Trace</title>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/pages/checkout.css">
+</head>
+<body>
+
+
+<header class="navbar">
+  <div class="container navbar__inner">
+    <a href="index.html" class="navbar__logo"><div class="navbar__logo-icon">🌿</div><span class="navbar__logo-text">Green<span>Trace</span></span></a>
+    <nav class="navbar__nav">
+  <a href="index.html" class="navbar__link">Trang chủ</a>
+  <a href="products.html" class="navbar__link">Sản phẩm</a>
+  <a href="traceability.html?batch=LOT-2024-MO-001" class="navbar__link">Truy xuất</a>
+  <a href="intro.html" class="navbar__link">Lời giới thiệu</a>
+  <a href="contact.html" class="navbar__link">Liên hệ</a>
+  <a href="support.html" class="navbar__link">Hỗ trợ</a>
+</nav>
+    <div class="navbar__actions"><a href="cart.html" class="cart-btn">🛒 <span class="cart-count" style="display:none">0</span></a><button class="navbar__toggle">â˜°</button></div>
+  </div>
+</header>
+
+<main class="order-confirm">
+  <div class="container">
+    <div id="loading" style="text-align:center;padding:var(--space-3xl);color:var(--c-text-muted);">Đang tải thông tin đơn hàng...</div>
+
+    <div id="order-content" style="display:none;">
+      <div class="order-success-card">
+        <div class="order-success-header">
+          <div class="order-success-icon">✅</div>
+          <h2 style="color:#fff;margin-bottom:var(--space-sm);">Đặt hàng thành công!</h2>
+          <p style="color:rgba(255,255,255,0.8);font-size:0.9375rem;">Cảm ơn bạn đã tin tưởng Green Trace. Chúng tôi sẽ xử lý đơn hàng ngay.</p>
+          <div class="order-success-code" id="order-code" onclick="copyOrderCode()" title="Click để sao chép"></div>
+          <div style="font-size:0.8rem;color:rgba(255,255,255,0.6);margin-top:4px;">Click vào mã để sao chép</div>
+        </div>
+
+        <div class="order-success-body">
+          <!-- Order status steps -->
+          <h4 style="margin-bottom:var(--space-md);font-size:0.875rem;color:var(--c-text-muted);text-transform:uppercase;letter-spacing:0.07em;">Trạng thái đơn hàng</h4>
+          <div class="order-status-steps" id="order-steps"></div>
+
+          <hr class="divider">
+
+          <!-- Order info -->
+          <div class="grid-2" style="gap:var(--space-md);margin-bottom:var(--space-lg);">
+            <div>
+              <div style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--c-text-muted);margin-bottom:6px;">Giao đến</div>
+              <div id="delivery-address" style="font-size:0.9375rem;"></div>
+            </div>
+            <div>
+              <div style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--c-text-muted);margin-bottom:6px;">Thanh toán</div>
+              <div id="payment-info" style="font-size:0.9375rem;"></div>
+            </div>
+          </div>
+
+          <!-- Items -->
+          <div id="order-items-list" style="margin-bottom:var(--space-lg);"></div>
+
+          <!-- Totals -->
+          <div style="background:var(--c-bg-section);border-radius:var(--r-sm);padding:var(--space-md);">
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:0.9rem;"><span>Tạm tính</span><span id="order-subtotal">—</span></div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:0.9rem;"><span>Phí vận chuyển</span><span id="order-shipping">—</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:1.1rem;font-weight:700;color:var(--c-primary);padding-top:var(--space-sm);border-top:2px solid var(--c-border);"><span>Tổng cộng</span><span id="order-total">—</span></div>
+          </div>
+
+          <div style="display:flex;gap:var(--space-sm);margin-top:var(--space-xl);flex-wrap:wrap;">
+            <a href="products.html" class="btn btn-primary">Tiếp tục mua sắm</a>
+            <a href="support.html" class="btn btn-ghost">Cần hỗ trợ?</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer" style="margin-top:var(--space-2xl);">
+  <div class="container"><div class="footer__bottom"><span>© 2024 Green Trace — Prototype MVP.</span></div></div>
+</footer>
+
+<div id="toast" style="position:fixed;bottom:24px;right:24px;z-index:3000;transition:all 0.3s;transform:translateY(100px);opacity:0;pointer-events:none;"></div>
+
+<script src="assets/js/api.js"></script>
+<script src="assets/js/cart.js"></script>
+<script>
+const STATUS_STEPS = [
+  { key: 'received',   label: 'Đã tiếp nhận', icon: '📋' },
+  { key: 'preparing',  label: 'Đang chuẩn bị', icon: '📦' },
+  { key: 'shipping',   label: 'Đang giao',     icon: 'đŸ' },
+  { key: 'delivered',  label: 'Đã giao',       icon: '✅' },
+];
+
+const PAYMENT_LABELS = { cod: 'Tiá»n mặt (COD)', bank_transfer: 'Chuyển khoản', momo: 'Ví MoMo / VNPAY' };
+const DELIVERY_LABELS = { standard: 'Giao hàng tiêu chuẩn (3–5 ngày)', express: 'Giao hàng nhanh (1–2 ngày)' };
+
+function copyOrderCode() {
+  const code = document.getElementById('order-code').textContent;
+  navigator.clipboard?.writeText(code).then(() => {
+    const toast = document.getElementById('toast');
+    toast.innerHTML = `<div style="background:var(--c-primary);color:#fff;padding:10px 18px;border-radius:var(--r-md);box-shadow:var(--shadow-lg);">✓ Đã sao chép mã đơn hàng</div>`;
+    toast.style.transform = 'translateY(0)';
+    toast.style.opacity = '1';
+    setTimeout(() => { toast.style.transform = 'translateY(100px)'; toast.style.opacity = '0'; }, 2500);
+  });
+}
+
+async function loadOrder() {
+  const code = new URLSearchParams(window.location.search).get('code');
+  if (!code) { window.location.href = 'index.html'; return; }
+
+  try {
+    const res = await api.orders.getByCode(code);
+    const order = res.data;
+
+    document.getElementById('loading').style.display = 'none';
+    document.getElementById('order-content').style.display = 'block';
+
+    document.getElementById('order-code').textContent = order.order_code;
+
+    // Status steps
+    const currentIdx = STATUS_STEPS.findIndex(s => s.key === order.status);
+    document.getElementById('order-steps').innerHTML = STATUS_STEPS.map((step, i) => `
+      <div class="order-step ${i < currentIdx ? 'done' : i === currentIdx ? 'active' : ''}">
+        <div class="order-step__dot">${i <= currentIdx ? step.icon : i + 1}</div>
+        <div class="order-step__label">${step.label}</div>
+      </div>`).join('');
+
+    document.getElementById('delivery-address').innerHTML = `
+      <strong>${order.customer_name}</strong><br>
+      ${order.customer_phone}<br>
+      ${order.customer_address}`;
+
+    document.getElementById('payment-info').innerHTML = `
+      ${PAYMENT_LABELS[order.payment_method] || order.payment_method}<br>
+      ${DELIVERY_LABELS[order.delivery_method] || order.delivery_method}`;
+
+    const items = order.items || [];
+    document.getElementById('order-items-list').innerHTML = `
+      <div style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--c-text-muted);margin-bottom:var(--space-sm);">Sản phẩm</div>
+      ${items.map(item => `
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--c-border-light);">
+          <div>
+            <div style="font-weight:500;font-size:0.9375rem;">${item.name}</div>
+            <div style="font-size:0.8rem;color:var(--c-text-muted);">x${item.quantity} Â· ${item.unit || ''}</div>
+          </div>
+          <div style="font-weight:600;">${formatPrice(item.price * item.quantity)}</div>
+        </div>`).join('')}`;
+
+    document.getElementById('order-subtotal').textContent = formatPrice(order.subtotal);
+    document.getElementById('order-shipping').textContent = formatPrice(order.shipping_fee);
+    document.getElementById('order-total').textContent = formatPrice(order.total);
+
+  } catch (err) {
+    document.getElementById('loading').innerHTML = `
+      <div class="alert alert-warning" style="max-width:500px;margin:0 auto;">
+        <span class="alert__icon">⚠️</span>
+        <div class="alert__body">${err.message}<br><a href="index.html" class="btn btn-outline btn-sm" style="margin-top:8px;">Về trang chủ</a></div>
+      </div>`;
+  }
+}
+
+loadOrder();
+</script>
+</body>
+</html>
+

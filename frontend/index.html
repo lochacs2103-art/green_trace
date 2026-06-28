@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Green Trace — Nông sản sạch, minh bạch từ gốc</title>
+  <meta name="description" content="Green Trace - Ná» n tảng thương mại điện tử nông sản OCOP với công nghệ truy xuất nguồn gốc theo lô. Quét QR, hiểu trọn hành trình.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/pages/home.css">
+</head>
+<body>
+
+
+
+<!-- â”€â”€ Navbar â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+<header class="navbar">
+  <div class="container navbar__inner">
+    <a href="index.html" class="navbar__logo">
+      <div class="navbar__logo-icon">🌿</div>
+      <span class="navbar__logo-text">Green<span>Trace</span></span>
+    </a>
+    <nav class="navbar__nav">
+  <a href="index.html" class="navbar__link">Trang chủ</a>
+  <a href="products.html" class="navbar__link">Sản phẩm</a>
+  <a href="traceability.html?batch=LOT-2024-MO-001" class="navbar__link">Truy xuất</a>
+  <a href="intro.html" class="navbar__link">Lời giới thiệu</a>
+  <a href="contact.html" class="navbar__link">Liên hệ</a>
+  <a href="support.html" class="navbar__link">Hỗ trợ</a>
+</nav>
+    <div class="navbar__actions">
+      <a href="cart.html" class="cart-btn" aria-label="Giỏ hàng">
+        🛒 Giỏ hàng
+        <span class="cart-count" style="display:none">0</span>
+      </a>
+      <div id="user-auth-menu" style="display: flex; align-items: center; gap: 10px;">
+        <span id="nav-username" style="font-size: 0.9rem; font-weight: 600; color: var(--c-primary-dark);"></span>
+        <button onclick="logoutUser()" class="btn btn-outline btn-sm">Đăng xuất</button>
+      </div>
+      <button class="navbar__toggle" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+<div class="navbar__mobile">
+  <a href="index.html" class="navbar__link">Trang chủ</a>
+  <a href="products.html" class="navbar__link">Sản phẩm</a>
+  <a href="traceability.html?batch=LOT-2024-MO-001" class="navbar__link">Truy xuất</a>
+  <a href="intro.html" class="navbar__link">Lời giới thiệu</a>
+  <a href="contact.html" class="navbar__link">Liên hệ</a>
+  <a href="support.html" class="navbar__link">Hỗ trợ</a>
+  <a href="cart.html" class="navbar__link">🛒 Giỏ hàng</a>
+</div>
+<div class="marquee-banner">
+  <div class="marquee-content">
+    <span>🌿 Chào mừng đến với Green Trace! Khuyến mãi 20% cho tất cả Nông sản OCOP hôm nay!</span>
+    <span>🚚 Miễn phí giao hàng toàn quốc cho đơn hàng từ 500k.</span>
+    <span>✨ Tặng ngay voucher 100k cho khách hàng đăng ký mới!</span>
+    <span>🌿 Chào mừng đến với Green Trace! Khuyến mãi 20% cho tất cả Nông sản OCOP hôm nay!</span>
+    <span>🚚 Miễn phí giao hàng toàn quốc cho đơn hàng từ 500k.</span>
+    <span>✨ Tặng ngay voucher 100k cho khách hàng đăng ký mới!</span>
+  </div>
+</div>
+
+<!-- â”€â”€ Hero â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+<section class="section" style="padding-bottom: var(--space-xl);">
+  <div class="container">
+    <div class="hero">
+      <div class="hero__content">
+        <div class="hero__eyebrow">Nền tảng truy xuất nông sản OCOP</div>
+        <h1 class="hero__title">
+          Bạn có thật sự biết sản phẩm mình mua <em>đến từ đâu?</em>
+        </h1>
+        <p class="hero__subtitle">
+          Green Trace liên kết người mua với câu chuyện thật sau mỗi sản phẩm — từ cánh đồng, qua kiểm nghiệm, đến tay bạn. Mỗi lô hàng đều có bằng chứng.
+        </p>
+        <div class="hero__actions">
+          <a href="products.html" class="btn btn-primary btn-lg">Khám phá sản phẩm</a>
+          <a href="traceability.html?batch=LOT-2024-MO-001" class="btn btn-outline btn-lg">Xem hành trình truy xuất</a>
+        </div>
+        <div class="hero__stats">
+          <div>
+            <div class="hero__stat-value">6+</div>
+            <div class="hero__stat-label">Sản phẩm OCOP</div>
+          </div>
+          <div>
+            <div class="hero__stat-value">3</div>
+            <div class="hero__stat-label">Nhà sản xuất uy tín</div>
+          </div>
+          <div>
+            <div class="hero__stat-value">100%</div>
+            <div class="hero__stat-label">Minh bạch nguồn gốc</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__visual" aria-hidden="true">
+        <div class="hero__image-main">
+          <div class="hero__image-placeholder">🍯</div>
+        </div>
+        <div class="hero__badge-float hero__badge-float--2">
+          <div class="hero__badge-float-icon">⭐</div>
+          <div>
+            <div class="hero__badge-float-title">OCOP 4 Sao</div>
+            <div class="hero__badge-float-sub">Đắk Lắk 2022</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Categories ─────────────────────────────────────────────────────────── -->
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Danh mục</div>
+      <h2 class="section-title">Khám phá theo loại sản phẩm</h2>
+    </div>
+    <div class="categories-grid">
+      <a href="products.html?category=Mat+ong" class="category-card">
+        <span class="category-card__icon">🍯</span>
+        <div class="category-card__name">Mật ong & Sản phẩm ong</div>
+        <div class="category-card__count">2 sản phẩm</div>
+      </a>
+      <a href="products.html?category=Tra" class="category-card">
+        <span class="category-card__icon">🍵</span>
+        <div class="category-card__name">Trà & Thảo mộc</div>
+        <div class="category-card__count">1 sản phẩm</div>
+      </a>
+      <a href="products.html?category=Gao" class="category-card">
+        <span class="category-card__icon">🌾</span>
+        <div class="category-card__name">Gạo & Ngũ cốc</div>
+        <div class="category-card__count">2 sản phẩm</div>
+      </a>
+      <a href="products.html?category=Ca+phe" class="category-card">
+        <span class="category-card__icon">☕</span>
+        <div class="category-card__name">Cà phê & Đồ uống</div>
+        <div class="category-card__count">1 sản phẩm</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- â”€â”€ How traceability works â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+<section class="section">
+  <div class="container">
+    <div class="section-header text-center">
+      <div class="section-label">Quy trình</div>
+      <h2 class="section-title">Từ nông trại đến bàn ăn — mỗi bước đều có bằng chứng</h2>
+      <p class="section-sub" style="margin: 0 auto;">Hệ thống truy xuất của Green Trace ghi lại toàn bộ hành trình, không thể chỉnh sửa sau khi xác minh.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-card__number">🛒</div>
+        <div class="step-card__title">Mua sản phẩm</div>
+        <div class="step-card__desc">Chọn sản phẩm OCOP, hữu cơ hoặc có chứng nhận. Mỗi sản phẩm gắn với một mã lô hàng cụ thể.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-card__number">📱</div>
+        <div class="step-card__title">Quét mã QR</div>
+        <div class="step-card__desc">Dùng điện thoại quét QR trên bao bì. Trang truy xuất mở ngay — không cần đăng nhập.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-card__number">🔍</div>
+        <div class="step-card__title">Xem hành trình</div>
+        <div class="step-card__desc">Timeline đầy đủ từ thu hoạch → kiểm nghiệm → đóng gói → xác minh Green Trace.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-card__number">✅</div>
+        <div class="step-card__title">Tin tưởng tuyệt đối</div>
+        <div class="step-card__desc">Dấu vân tay kỹ thuật số SHA-256 đảm bảo dữ liệu không bị chỉnh sửa sau khi xác minh.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- â”€â”€ Featured products â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-header" style="display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap: var(--space-md);">
+      <div>
+        <div class="section-label">Nổi bật</div>
+        <h2 class="section-title" style="margin-bottom:0">Sản phẩm được yêu thích</h2>
+      </div>
+      <a href="products.html" class="btn btn-outline btn-sm">Xem tất cả sản phẩm →</a>
+    </div>
+    <div class="products-grid" id="featured-products">
+      <!-- Loaded by JS -->
+      <div class="product-card">
+        <div class="product-card__image"><div class="skeleton" style="width:100%;height:100%;"></div></div>
+        <div class="product-card__body">
+          <div class="skeleton" style="height:20px;width:80%;margin-bottom:8px;"></div>
+          <div class="skeleton" style="height:16px;width:60%;"></div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-card__image"><div class="skeleton" style="width:100%;height:100%;"></div></div>
+        <div class="product-card__body">
+          <div class="skeleton" style="height:20px;width:80%;margin-bottom:8px;"></div>
+          <div class="skeleton" style="height:16px;width:60%;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- â”€â”€ Producer stories â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+<section class="section" id="producers">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Con người đằng sau sản phẩm</div>
+      <h2 class="section-title">Những người nông dân của Green Trace</h2>
+    </div>
+    <div class="producer-grid" id="producer-stories">
+      <!-- Loaded by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- â”€â”€ Trust values â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-header text-center">
+      <div class="section-label">Cam kết</div>
+      <h2 class="section-title">Tại sao chọn Green Trace?</h2>
+    </div>
+    <div class="trust-values-grid">
+      <div class="trust-value-card">
+        <div class="trust-value-card__icon">🔬</div>
+        <div class="trust-value-card__title">Kiểm nghiệm độc lập</div>
+        <div class="trust-value-card__text">Mỗi lô hàng được kiểm nghiệm tại phòng thí nghiệm bên thứ ba được chứng nhận. Kết quả công khai, gắn với mã lô không thể sửa đổi.</div>
+      </div>
+      <div class="trust-value-card" style="border-left-color: var(--c-accent);">
+        <div class="trust-value-card__icon">📋</div>
+        <div class="trust-value-card__title">Chứng nhận có thể xác minh</div>
+        <div class="trust-value-card__text">OCOP, Organic, VietGAP — tất cả chứng nhận đều có số hiệu, đơn vị cấp và ngày hết hạn. Bạn có thể tự kiểm tra chéo.</div>
+      </div>
+      <div class="trust-value-card" style="border-left-color: var(--c-accent-warm);">
+        <div class="trust-value-card__icon">⚠️</div>
+        <div class="trust-value-card__title">Cảnh báo thu hồi công khai</div>
+        <div class="trust-value-card__text">Khi một lô hàng bị thu hồi, thông tin được hiển thị ngay lập tức. Không thể thêm vào giỏ  hàng, lý do thu hồi được ghi rõ ràng.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- â”€â”€ QR Demo section â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+<section class="section">
+  <div class="container">
+    <div class="section-header text-center">
+      <div class="section-label">Demo QR</div>
+      <h2 class="section-title">Thử ngay chức năng truy xuất</h2>
+      <p class="section-sub" style="margin: 0 auto;">Quét hai QR bên dưới để xem sự khác biệt giữa lô hàng đã xác minh và lô hàng bị thu hồi.</p>
+    </div>
+    <div class="grid-2" style="max-width:640px; margin: 0 auto; gap: var(--space-2xl);">
+      <div style="text-align:center;">
+        <div style="background:#fff; border-radius: var(--r-md); padding: var(--space-lg); box-shadow: var(--shadow-card); display: inline-block; margin-bottom: var(--space-md);">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=http%3A%2F%2Flocalhost%3A3000%2Ftraceability.html%3Fbatch%3DLOT-2024-MO-001&color=1a4a2e&bgcolor=ffffff" alt="QR lô hàng xác minh" width="180" height="180" style="border-radius: 4px;">
+        </div>
+        <div class="badge badge-verified" style="margin-bottom: 8px;">✓ Lô đã xác minh</div>
+        <div style="font-size: 0.875rem; color: var(--c-text-muted);">LOT-2024-MO-001<br>Mật ong Hoa Cà phê Ea Sol</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="background:#fff; border-radius: var(--r-md); padding: var(--space-lg); box-shadow: var(--shadow-card); display: inline-block; margin-bottom: var(--space-md);">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=http%3A%2F%2Flocalhost%3A3000%2Ftraceability.html%3Fbatch%3DLOT-2024-MO-002&color=c0392b&bgcolor=ffffff" alt="QR lô hàng thu hồi" width="180" height="180" style="border-radius: 4px;">
+        </div>
+        <div class="badge badge-recalled" style="margin-bottom: 8px;">⚠️ Lô đã thu hồi</div>
+        <div style="font-size: 0.875rem; color: var(--c-text-muted);">LOT-2024-MO-002<br>Mật ong Rừng Tây Nguyên</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- â”€â”€ Footer â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <div class="navbar__logo">
+          <div class="navbar__logo-icon">🌿</div>
+          <span class="navbar__logo-text" style="color:#fff;">Green<span style="color:var(--c-accent-warm);">Trace</span></span>
+        </div>
+        <p class="footer__tagline">
+          "Quét một lần – Hiểu trọn hành trình."<br>
+          Từ nông trại đến bàn ăn, mỗi hành trình đều có bằng chứng.
+        </p>
+      </div>
+      <div>
+        <div class="footer__heading">Sản phẩm</div>
+        <nav class="footer__links">
+          <a href="products.html">Tất cả sản phẩm</a>
+          <a href="products.html?category=Mat+ong">Mật ong</a>
+          <a href="products.html?category=Tra">Trà thảo mộc</a>
+          <a href="products.html?category=Gao">Gạo đặc sản</a>
+        </nav>
+      </div>
+      <div>
+        <div class="footer__heading">Về  Green Trace</div>
+        <nav class="footer__links">
+          <a href="#producers">Nhà sản xuất</a>
+          <a href="traceability.html?batch=LOT-2024-MO-001">Truy xuất nguồn gốc</a>
+          <a href="support.html">Hỗ trợ & Đổi trả</a>
+          <a href="admin/index.html">Đăng nhập Admin</a>
+        </nav>
+      </div>
+      <div>
+        <div class="footer__heading">Liên hệ</div>
+        <div class="footer__contact-item"><span>📧</span>support@greentrace.vn</div>
+        <div class="footer__contact-item"><span>📞</span>1800-xxxx (miễn phí)</div>
+        <div class="footer__contact-item"><span>⏰</span>T2–T7, 8:00–18:00</div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2024 Green Trace. Dữ liệu mẫu — Không dùng cho mục đích thương mại.</span>
+      
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/api.js"></script>
+<script src="assets/js/cart.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  // Load featured products
+  try {
+    const res = await api.products.featured();
+    const container = document.getElementById('featured-products');
+    if (res.data && res.data.length > 0) {
+      container.innerHTML = res.data.map(p => {
+        const emoji = getProductEmoji(p.slug);
+        const [c1, c2] = getProductColor(p.slug);
+        const isRecalled = p.batch_status === 'recalled';
+        return `
+          <div class="product-card ${isRecalled ? 'recalled' : ''}">
+            <div class="product-card__image">
+              <div class="product-card__image-placeholder" style="background: linear-gradient(135deg, ${c1} 0%, ${c2} 100%)">${emoji}</div>
+              ${isRecalled ? '<div class="product-card__recalled-overlay">⚠️ Đã thu hồi</div>' : ''}
+            </div>
+            <div class="product-card__body">
+              <div class="product-card__badges">
+                ${(p.badges||[]).slice(0,2).map(buildBadgeHTML).join('')}
+              </div>
+              <div class="product-card__name">${p.name}</div>
+              <div class="product-card__locality">📍 ${p.locality}</div>
+              <div class="product-card__footer">
+                <div class="product-card__price">${formatPrice(p.price)} <span>/ ${p.unit}</span></div>
+                <a href="product-detail.html?slug=${p.slug}" class="btn btn-outline btn-sm">Chi tiết</a>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+  } catch (err) {
+    document.getElementById('featured-products').innerHTML = `
+      <div class="alert alert-warning" style="grid-column:1/-1">
+        <span class="alert__icon">â„¹ï¸ </span>
+        <div class="alert__body">Chưa thể tải sản phẩm. Vui lòng đảm bảo backend đang chạy: <code>cd backend && npm start</code></div>
+      </div>`;
+  }
+
+  // Load producers
+  try {
+    const res = await api.admin.producers();
+    const container = document.getElementById('producer-stories');
+    const producers = (res.data || []).slice(0, 2);
+    const emojis = ['👨‍🌾', '🧑‍🌾', '👩‍🌾'];
+    container.innerHTML = producers.map((p, i) => `
+      <div class="producer-card">
+        <div class="producer-card__avatar">${emojis[i]}</div>
+        <div>
+          <div class="producer-card__name">${p.name}</div>
+          <div class="producer-card__location">📍 ${p.province}</div>
+          <div class="producer-card__story">${p.story.substring(0, 200)}...</div>
+        </div>
+      </div>`).join('');
+  } catch (e) {
+    document.getElementById('producer-stories').innerHTML = '';
+  }
+  // Handle User UI
+  const username = localStorage.getItem('gt_username');
+  if (username) {
+    document.getElementById('nav-username').textContent = `Chào, ${username}`;
+  }
+});
+
+function logoutUser() {
+  localStorage.removeItem('gt_user_token');
+  localStorage.removeItem('gt_username');
+  window.location.href = 'login.html';
+}
+</script>
+</body>
+</html>

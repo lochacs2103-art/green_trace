@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thanh toán — Green Trace</title>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/pages/checkout.css">
+</head>
+<body>
+
+
+<header class="navbar">
+  <div class="container navbar__inner">
+    <a href="index.html" class="navbar__logo"><div class="navbar__logo-icon">🌿</div><span class="navbar__logo-text">Green<span>Trace</span></span></a>
+    <nav class="navbar__nav">
+  <a href="index.html" class="navbar__link">Trang chủ</a>
+  <a href="products.html" class="navbar__link">Sản phẩm</a>
+  <a href="traceability.html?batch=LOT-2024-MO-001" class="navbar__link">Truy xuất</a>
+  <a href="intro.html" class="navbar__link">Lời giới thiệu</a>
+  <a href="contact.html" class="navbar__link">Liên hệ</a>
+  <a href="support.html" class="navbar__link">Hỗ trợ</a>
+</nav>
+    <div class="navbar__actions"><a href="cart.html" class="cart-btn">🛒 <span class="cart-count" style="display:none">0</span></a><button class="navbar__toggle">â˜°</button></div>
+  </div>
+</header>
+
+<main class="checkout-page">
+  <div class="container">
+    <nav class="breadcrumb"><a href="index.html">Trang chủ</a><span class="breadcrumb__sep">â€º</span><a href="cart.html">Giỏ hàng</a><span class="breadcrumb__sep">â€º</span><span class="breadcrumb__current">Thanh toán</span></nav>
+    <h1 style="font-size:1.75rem;font-weight:700;color:var(--c-primary-dark);margin-bottom:var(--space-xl);">Thanh toán</h1>
+
+    <div id="checkout-error" style="display:none;margin-bottom:var(--space-md);"></div>
+
+    <div class="checkout-layout">
+      <form id="checkout-form">
+        <!-- Step 1: Thông tin giao hàng -->
+        <div class="checkout-form-section" style="margin-bottom:var(--space-lg);">
+          <div class="checkout-section-title"><span class="step-num">1</span>Thông tin giao hàng</div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="customer_name">Họ và tên <span class="required">*</span></label>
+              <input type="text" id="customer_name" class="form-input" placeholder="Nguyễn Văn A" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="customer_phone">Số điện thoại <span class="required">*</span></label>
+              <input type="tel" id="customer_phone" class="form-input" placeholder="09xxxxxxxx" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="customer_email">Email (không bắt buộc)</label>
+            <input type="email" id="customer_email" class="form-input" placeholder="email@example.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="customer_address">Địa chỉ giao hàng <span class="required">*</span></label>
+            <input type="text" id="customer_address" class="form-input" placeholder="Số nhà, đưá»ng, phưá»ng/xã, quận/huyện, tỉnh/thành" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="customer_note">Ghi chú đơn hàng</label>
+            <textarea id="customer_note" class="form-textarea" rows="2" placeholder="Ghi chú cho đơn hàng, ví dụ: giao giá» hành chính, gá»i trước khi giao..."></textarea>
+          </div>
+        </div>
+
+        <!-- Step 2: Phương thức giao hàng -->
+        <div class="checkout-form-section" style="margin-bottom:var(--space-lg);">
+          <div class="checkout-section-title"><span class="step-num">2</span>Phương thức giao hàng</div>
+          <div class="option-group">
+            <label class="option-card selected" id="delivery-standard-label">
+              <input type="radio" name="delivery_method" value="standard" checked>
+              <div class="option-card__icon">đŸ</div>
+              <div>
+                <div class="option-card__title">Giao hàng tiêu chuẩn</div>
+                <div class="option-card__sub">3–5 ngày làm việc Â· Phí: 30.000 ₫</div>
+              </div>
+            </label>
+            <label class="option-card" id="delivery-express-label">
+              <input type="radio" name="delivery_method" value="express">
+              <div class="option-card__icon">â¡</div>
+              <div>
+                <div class="option-card__title">Giao hàng nhanh</div>
+                <div class="option-card__sub">1–2 ngày làm việc Â· Phí: 50.000 ₫</div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Step 3: Phương thức thanh toán -->
+        <div class="checkout-form-section">
+          <div class="checkout-section-title"><span class="step-num">3</span>Phương thức thanh toán</div>
+          <div class="alert alert-info" style="margin-bottom:var(--space-md);">
+            <span class="alert__icon">â„¹ï¸</span>
+            <div class="alert__body">Đây là hệ thống thanh toán mô phỏng. Không có giao dịch thực tế xảy ra.</div>
+          </div>
+          <div class="option-group">
+            <label class="option-card selected">
+              <input type="radio" name="payment_method" value="cod" checked>
+              <div class="option-card__icon">đŸ’µ</div>
+              <div>
+                <div class="option-card__title">Thanh toán khi nhận hàng (COD)</div>
+                <div class="option-card__sub">Trả tiá»n mặt khi shipper giao hàng</div>
+              </div>
+            </label>
+            <label class="option-card">
+              <input type="radio" name="payment_method" value="bank_transfer">
+              <div class="option-card__icon">đŸ¦</div>
+              <div>
+                <div class="option-card__title">Chuyển khoản ngân hàng</div>
+                <div class="option-card__sub">Mô phỏng — không cần chuyển khoản thật</div>
+              </div>
+            </label>
+            <label class="option-card">
+              <input type="radio" name="payment_method" value="momo">
+              <div class="option-card__icon">đŸ’œ</div>
+              <div>
+                <div class="option-card__title">Ví MoMo / VNPAY</div>
+                <div class="option-card__sub">Mô phỏng — không kết nối cổng thanh toán thật</div>
+              </div>
+            </label>
+          </div>
+        </div>
+      </form>
+
+      <!-- Summary sidebar -->
+      <div class="checkout-summary" id="order-summary">
+        <div class="checkout-summary__title">Đơn hàng của bạn</div>
+        <div id="summary-items"></div>
+        <hr class="divider">
+        <div class="checkout-summary__total-row"><span>Tạm tính</span><span id="summary-subtotal">—</span></div>
+        <div class="checkout-summary__total-row"><span>Phí vận chuyển</span><span id="summary-shipping">30.000 ₫</span></div>
+        <div class="checkout-summary__total-row checkout-summary__total-row--grand"><span>Tổng cộng</span><span id="summary-total">—</span></div>
+        <div style="margin-top: var(--space-lg);">
+          <button type="button" class="btn btn-primary btn-block btn-lg" id="submit-order-btn" onclick="submitOrder()">Đặt hàng ngay →</button>
+        </div>
+        <div style="margin-top:var(--space-md);font-size:0.8rem;color:var(--c-text-muted);text-align:center;">
+          Bằng cách đặt hàng, bạn đồng ý với điá»u khoản của Green Trace
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer" style="margin-top:var(--space-2xl);">
+  <div class="container"><div class="footer__bottom"><span>© 2024 Green Trace — Prototype MVP.</span></div></div>
+</footer>
+
+<script src="assets/js/api.js"></script>
+<script src="assets/js/cart.js"></script>
+<script>
+const SHIPPING_STANDARD = 30000;
+const SHIPPING_EXPRESS  = 50000;
+let currentShipping = SHIPPING_STANDARD;
+
+function renderSummary() {
+  const items = cart.get();
+  if (!items.length) { window.location.href = 'cart.html'; return; }
+
+  const subtotal = cart.subtotal();
+  const total = subtotal + currentShipping;
+
+  document.getElementById('summary-items').innerHTML = items.map(item => {
+    const emoji = getProductEmoji(item.slug || '');
+    const [c1, c2] = getProductColor(item.slug || '');
+    return `
+      <div class="checkout-summary__item">
+        <div class="checkout-summary__item-img" style="background:linear-gradient(135deg,${c1} 0%,${c2} 100%);">${emoji}</div>
+        <div>
+          <div class="checkout-summary__item-name">${item.name}</div>
+          <div class="checkout-summary__item-price">x${item.quantity}</div>
+        </div>
+        <div class="checkout-summary__item-total">${formatPrice(item.price * item.quantity)}</div>
+      </div>`;
+  }).join('');
+
+  document.getElementById('summary-subtotal').textContent = formatPrice(subtotal);
+  document.getElementById('summary-shipping').textContent = formatPrice(currentShipping);
+  document.getElementById('summary-total').textContent = formatPrice(total);
+}
+
+// Update shipping fee on change
+document.querySelectorAll('input[name="delivery_method"]').forEach(radio => {
+  radio.addEventListener('change', (e) => {
+    currentShipping = e.target.value === 'express' ? SHIPPING_EXPRESS : SHIPPING_STANDARD;
+    document.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
+    e.target.closest('.option-card').classList.add('selected');
+    renderSummary();
+  });
+});
+document.querySelectorAll('input[name="payment_method"]').forEach(radio => {
+  radio.addEventListener('change', (e) => {
+    document.querySelectorAll('input[name="payment_method"]').forEach(r => r.closest('.option-card').classList.remove('selected'));
+    e.target.closest('.option-card').classList.add('selected');
+  });
+});
+
+async function submitOrder() {
+  const btn = document.getElementById('submit-order-btn');
+  const errorDiv = document.getElementById('checkout-error');
+  errorDiv.style.display = 'none';
+
+  const name    = document.getElementById('customer_name').value.trim();
+  const phone   = document.getElementById('customer_phone').value.trim();
+  const address = document.getElementById('customer_address').value.trim();
+
+  if (!name || !phone || !address) {
+    errorDiv.innerHTML = `<div class="alert alert-danger"><span class="alert__icon">⚠️</span><div class="alert__body">Vui lòng điá»n đầy đủ: há» tên, số điện thoại và địa chỉ giao hàng.</div></div>`;
+    errorDiv.style.display = 'block';
+    errorDiv.scrollIntoView({ behavior: 'smooth' });
+    return;
+  }
+
+  const items    = cart.get();
+  const subtotal = cart.subtotal();
+  const delivery = document.querySelector('input[name="delivery_method"]:checked')?.value || 'standard';
+  const payment  = document.querySelector('input[name="payment_method"]:checked')?.value || 'cod';
+  const total    = subtotal + currentShipping;
+
+  btn.textContent = 'Đang xử lý...';
+  btn.disabled = true;
+
+  try {
+    const res = await api.orders.create({
+      customer_name: name,
+      customer_phone: phone,
+      customer_email: document.getElementById('customer_email').value.trim(),
+      customer_address: address,
+      customer_note: document.getElementById('customer_note').value.trim(),
+      items,
+      subtotal,
+      shipping_fee: currentShipping,
+      total,
+      delivery_method: delivery,
+      payment_method: payment,
+    });
+
+    cart.clear();
+    window.location.href = `order-confirmation.html?code=${res.data.order_code}`;
+  } catch (err) {
+    errorDiv.innerHTML = `<div class="alert alert-danger"><span class="alert__icon">⚠️</span><div class="alert__body"><strong>Lỗi đặt hàng:</strong> ${err.message}</div></div>`;
+    errorDiv.style.display = 'block';
+    errorDiv.scrollIntoView({ behavior: 'smooth' });
+    btn.textContent = 'Đặt hàng ngay →';
+    btn.disabled = false;
+  }
+}
+
+renderSummary();
+</script>
+</body>
+</html>
+

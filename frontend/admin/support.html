@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hỗ trợ — Admin Green Trace</title>
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/pages/checkout.css">
+</head>
+<body class="admin-body">
+
+
+<div class="admin-layout">
+  <aside class="admin-sidebar">
+    <div class="admin-sidebar__logo"><div class="navbar__logo-icon" style="background:rgba(255,255,255,0.1);">🌿</div><span class="admin-sidebar__logo-text">Green Trace</span></div>
+    <div class="admin-sidebar__section">Quản lý</div>
+    <a href="index.html" class="admin-nav-link">📊 Tổng quan</a>
+    <a href="products.html" class="admin-nav-link">📦 Sản phẩm</a>
+    <a href="batches.html" class="admin-nav-link">🔖 Lô hàng</a>
+    <a href="orders.html" class="admin-nav-link">🛒 Đơn hàng</a>
+    <a href="support.html" class="admin-nav-link active">💬 Hỗ trợ</a>
+    <a href="../index.html" class="admin-nav-link" target="_blank">🌐 Xem website</a>
+    <a href="#" class="admin-nav-link" onclick="doLogout()">🚪 Đăng xuất</a>
+  </aside>
+
+  <main class="admin-main">
+    <div class="admin-topbar">
+      <div class="admin-page-title">Yêu cầu hỗ trợ</div>
+    </div>
+
+    <div id="support-content">
+      <div style="text-align:center;padding:var(--space-2xl);color:var(--c-text-muted);">Đang tải...</div>
+    </div>
+  </main>
+</div>
+
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/cart.js"></script>
+<script>
+const SUPPORT_STATUSES = [{ value: 'received', label: 'Đã tiếp nhận' }, { value: 'processing', label: 'Đang xử lý' }, { value: 'completed', label: 'Hoàn thành' }];
+const SUPPORT_STATUS_BADGES = { received: 'badge-pending', processing: 'badge-traceable', completed: 'badge-verified' };
+const REASON_LABELS = { 'hang-loi': 'Hàng lỗi', 'hang-khong-dung-mo-ta': 'Không đúng mô tả', 'van-de-chat-luong': 'Vấn đề chất lượng', 'muon-doi-tra': 'Đổi/trả hàng', 'lo-bi-thu-hoi': 'Lô bị thu hồi', 'don-hang-chua-nhan': 'Chưa nhận hàng', 'khac': 'Khác' };
+
+function doLogout() { localStorage.removeItem('gt_admin_token'); window.location.href = 'index.html'; }
+if (!localStorage.getItem('gt_admin_token')) window.location.href = 'index.html';
+
+async function loadSupport() {
+  try {
+    const res = await api.support.list();
+    const requests = res.data || [];
+
+    if (!requests.length) {
+      document.getElementById('support-content').innerHTML = `<div class="empty-state"><div class="empty-state__icon">💬</div><div class="empty-state__title">Chưa có yêu cầu hỗ trợ</div></div>`;
+      return;
+    }
+
+    document.getElementById('support-content').innerHTML = `
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Khách hàng</th><th>Lý do</th><th>Đơn hàng</th><th>Nội dung</th><th>Ngày gửi</th><th>Trạng thái</th><th>Cập nhật</th></tr></thead>
+          <tbody>${requests.map(r => `
+            <tr>
+              <td>
+                <div style="font-weight:500;">${r.customer_name}</div>
+                <div style="font-size:0.8rem;color:var(--c-text-muted);">${r.customer_contact}</div>
+              </td>
+              <td><span class="badge badge-lab">${REASON_LABELS[r.reason] || r.reason || '—'}</span></td>
+              <td style="font-family:monospace;font-size:0.8125rem;">${r.order_code || '—'}</td>
+              <td style="max-width:200px;font-size:0.8125rem;color:var(--c-text-muted);">${(r.content||'').substring(0,80)}${r.content?.length > 80 ? '...' : ''}</td>
+              <td style="font-size:0.8rem;color:var(--c-text-muted);">${new Date(r.created_at).toLocaleDateString('vi-VN')}</td>
+              <td><span class="badge ${SUPPORT_STATUS_BADGES[r.status] || 'badge-expired'}">${SUPPORT_STATUSES.find(s => s.value === r.status)?.label || r.status}</span></td>
+              <td>
+                <select class="form-select" style="padding:5px 8px;font-size:0.8125rem;" onchange="updateStatus(${r.id}, this.value)">
+                  ${SUPPORT_STATUSES.map(s => `<option value="${s.value}" ${s.value === r.status ? 'selected' : ''}>${s.label}</option>`).join('')}
+                </select>
+              </td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>`;
+  } catch (err) {
+    document.getElementById('support-content').innerHTML = `<div class="alert alert-warning"><span class="alert__icon">⚠️</span><div class="alert__body">${err.message}</div></div>`;
+  }
+}
+
+async function updateStatus(id, status) {
+  try {
+    await api.support.updateStatus(id, status);
+    const t = document.createElement('div');
+    t.style.cssText = 'position:fixed;bottom:24px;right:24px;z-index:4000;background:var(--c-verified);color:#fff;padding:12px 20px;border-radius:var(--r-md);box-shadow:var(--shadow-lg);font-weight:500;';
+    t.textContent = '✓ Cập nhật trạng thái thành công';
+    document.body.appendChild(t);
+    setTimeout(() => t.remove(), 2500);
+    loadSupport();
+  } catch (err) { alert(err.message); }
+}
+
+loadSupport();
+</script>
+</body>
+</html>
+

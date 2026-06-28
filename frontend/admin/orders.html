@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đơn hàng — Admin Green Trace</title>
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/pages/checkout.css">
+</head>
+<body class="admin-body">
+
+
+<div class="admin-layout">
+  <aside class="admin-sidebar">
+    <div class="admin-sidebar__logo"><div class="navbar__logo-icon" style="background:rgba(255,255,255,0.1);">🌿</div><span class="admin-sidebar__logo-text">Green Trace</span></div>
+    <div class="admin-sidebar__section">Quản lý</div>
+    <a href="index.html" class="admin-nav-link">📊 Tổng quan</a>
+    <a href="products.html" class="admin-nav-link">📦 Sản phẩm</a>
+    <a href="batches.html" class="admin-nav-link">🔖 Lô hàng</a>
+    <a href="orders.html" class="admin-nav-link active">🛒 Đơn hàng</a>
+    <a href="support.html" class="admin-nav-link">💬 Hỗ trợ</a>
+    <a href="../index.html" class="admin-nav-link" target="_blank">🌐 Xem website</a>
+    <a href="#" class="admin-nav-link" onclick="doLogout()">🚪 Đăng xuất</a>
+  </aside>
+
+  <main class="admin-main">
+    <div class="admin-topbar">
+      <div class="admin-page-title">Quản lý đơn hàng</div>
+      <div style="font-size:0.875rem;color:var(--c-text-muted);">Cập nhật trạng thái đơn hàng</div>
+    </div>
+
+    <div id="orders-content">
+      <div style="text-align:center;padding:var(--space-2xl);color:var(--c-text-muted);">Đang tải...</div>
+    </div>
+  </main>
+</div>
+
+<!-- Detail modal -->
+<div class="modal-overlay" id="order-modal">
+  <div class="modal" style="max-width:680px;">
+    <div class="modal-header">
+      <h3 id="modal-order-code"></h3>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div id="modal-order-body"></div>
+  </div>
+</div>
+
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/cart.js"></script>
+<script>
+const ORDER_STATUSES = [
+  { value: 'received', label: 'Đã tiếp nhận' },
+  { value: 'preparing', label: 'Đang chuẩn bị' },
+  { value: 'shipping', label: 'Đang giao' },
+  { value: 'delivered', label: 'Đã giao' },
+  { value: 'cancelled', label: 'Đã hủy' },
+];
+
+function doLogout() { localStorage.removeItem('gt_admin_token'); window.location.href = 'index.html'; }
+function closeModal() { document.getElementById('order-modal').classList.remove('active'); }
+
+if (!localStorage.getItem('gt_admin_token')) window.location.href = 'index.html';
+
+async function loadOrders() {
+  try {
+    const res = await api.orders.list();
+    const orders = res.data || [];
+
+    if (!orders.length) {
+      document.getElementById('orders-content').innerHTML = `<div class="empty-state"><div class="empty-state__icon">🛒</div><div class="empty-state__title">Chưa có đơn hàng nào</div></div>`;
+      return;
+    }
+
+    document.getElementById('orders-content').innerHTML = `
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Mã đơn</th><th>Khách hàng</th><th>Sản phẩm</th><th>Tổng tiền</th><th>Trạng thái</th><th>Cập nhật</th><th></th></tr></thead>
+          <tbody id="orders-tbody"></tbody>
+        </table>
+      </div>`;
+
+    document.getElementById('orders-tbody').innerHTML = orders.map(o => `
+      <tr>
+        <td style="font-family:monospace;font-weight:600;color:var(--c-primary);font-size:0.875rem;">${o.order_code}</td>
+        <td>
+          <div style="font-weight:500;">${o.customer_name}</div>
+          <div style="font-size:0.8rem;color:var(--c-text-muted);">${o.customer_phone}</div>
+        </td>
+        <td style="font-size:0.8rem;color:var(--c-text-muted);">${(o.items||[]).length} sản phẩm</td>
+        <td style="font-weight:600;">${formatPrice(o.total)}</td>
+        <td>${buildStatusBadge(o.status)}</td>
+        <td>
+          <select class="form-select" style="padding:5px 8px;font-size:0.8125rem;" onchange="updateOrderStatus(${o.id}, this.value)">
+            ${ORDER_STATUSES.map(s => `<option value="${s.value}" ${s.value === o.status ? 'selected' : ''}>${s.label}</option>`).join('')}
+          </select>
+        </td>
+        <td><button class="btn btn-ghost btn-sm" onclick="showOrderDetail(${JSON.stringify(o).replace(/"/g, '&quot;')})">Chi tiết</button></td>
+      </tr>`).join('');
+  } catch (err) {
+    document.getElementById('orders-content').innerHTML = `<div class="alert alert-warning"><span class="alert__icon">⚠️</span><div class="alert__body">${err.message}</div></div>`;
+  }
+}
+
+async function updateOrderStatus(id, status) {
+  try {
+    await api.orders.updateStatus(id, status);
+    showToast('✓ Cập nhật trạng thái thành công');
+    loadOrders();
+  } catch (err) {
+    showToast(err.message, 'error');
+  }
+}
+
+function showOrderDetail(order) {
+  document.getElementById('modal-order-code').textContent = `Đơn hàng ${order.order_code}`;
+  const items = order.items || [];
+  document.getElementById('modal-order-body').innerHTML = `
+    <div class="grid-2" style="gap:var(--space-md);margin-bottom:var(--space-lg);">
+      <div><strong>Khách hàng:</strong><br>${order.customer_name}<br>${order.customer_phone}<br>${order.customer_email || ''}</div>
+      <div><strong>Địa chỉ giao:</strong><br>${order.customer_address}</div>
+    </div>
+    ${order.customer_note ? `<div style="margin-bottom:var(--space-md);"><strong>Ghi chú:</strong> ${order.customer_note}</div>` : ''}
+    <div style="margin-bottom:var(--space-md);">
+      <strong>Sản phẩm:</strong>
+      ${items.map(i => `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--c-border-light);font-size:0.9rem;"><span>${i.name} x${i.quantity}</span><span>${formatPrice(i.price * i.quantity)}</span></div>`).join('')}
+    </div>
+    <div style="display:flex;justify-content:space-between;font-weight:700;font-size:1.05rem;color:var(--c-primary);padding-top:var(--space-sm);">
+      <span>Tổng cộng</span><span>${formatPrice(order.total)}</span>
+    </div>
+    <div style="margin-top:var(--space-md);font-size:0.875rem;color:var(--c-text-muted);">
+      Phương thức: ${order.payment_method} · ${order.delivery_method}<br>
+      Đặt lúc: ${new Date(order.created_at).toLocaleString('vi-VN')}
+    </div>`;
+  document.getElementById('order-modal').classList.add('active');
+}
+
+function showToast(msg, type = 'success') {
+  const existing = document.getElementById('admin-toast');
+  if (existing) existing.remove();
+  const t = document.createElement('div');
+  t.id = 'admin-toast';
+  t.style.cssText = `position:fixed;bottom:24px;right:24px;z-index:4000;background:${type==='error'?'var(--c-warning)':'var(--c-verified)'};color:#fff;padding:12px 20px;border-radius:var(--r-md);box-shadow:var(--shadow-lg);font-weight:500;`;
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 3000);
+}
+
+document.getElementById('order-modal').addEventListener('click', (e) => { if (e.target === e.currentTarget) closeModal(); });
+loadOrders();
+</script>
+</body>
+</html>
+

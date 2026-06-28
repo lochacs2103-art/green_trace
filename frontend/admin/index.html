@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — Green Trace</title>
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/pages/checkout.css">
+</head>
+<body class="admin-body">
+
+
+<!-- Login overlay -->
+<div id="login-overlay" style="display:none;position:fixed;inset:0;background:var(--c-bg);z-index:9000;display:flex;align-items:center;justify-content:center;">
+  <div style="background:#fff;border-radius:var(--r-lg);padding:var(--space-2xl);width:100%;max-width:400px;box-shadow:var(--shadow-lg);">
+    <div style="text-align:center;margin-bottom:var(--space-xl);">
+      <div style="font-size:2.5rem;margin-bottom:var(--space-sm);">🌿</div>
+      <h2 style="color:var(--c-primary-dark);">Green Trace Admin</h2>
+      <div style="color:var(--c-text-muted);font-size:0.875rem;">Đăng nhập để tiếp tục</div>
+    </div>
+    <div id="login-error" style="display:none;margin-bottom:var(--space-md);"></div>
+    <div class="form-group"><label class="form-label">Tên đăng nhập</label><input type="text" id="login-user" class="form-input" placeholder="admin" value="admin"></div>
+    <div class="form-group"><label class="form-label">Mật khẩu</label><input type="password" id="login-pass" class="form-input" placeholder="••••••••" value="greentrace2024"></div>
+    <div style="background:var(--c-bg-section);border-radius:var(--r-sm);padding:var(--space-md);margin-bottom:var(--space-lg);font-size:0.8125rem;color:var(--c-text-muted);">
+      Tài khoản mẫu: <strong>admin</strong> / <strong>greentrace2024</strong>
+    </div>
+    <button class="btn btn-primary btn-block btn-lg" onclick="doLogin()">Đăng nhập</button>
+  </div>
+</div>
+
+<!-- Admin layout (hidden until logged in) -->
+<div id="admin-app" style="display:none;" class="admin-layout">
+  <aside class="admin-sidebar">
+    <div class="admin-sidebar__logo">
+      <div class="navbar__logo-icon" style="background:rgba(255,255,255,0.1);">🌿</div>
+      <span class="admin-sidebar__logo-text">Green Trace</span>
+    </div>
+    <div class="admin-sidebar__section">Quản lý</div>
+    <a href="index.html" class="admin-nav-link active">📊 Tổng quan</a>
+    <a href="products.html" class="admin-nav-link">📦 Sản phẩm</a>
+    <a href="batches.html" class="admin-nav-link">🔖 Lô hàng</a>
+    <a href="orders.html" class="admin-nav-link">🛒 Đơn hàng</a>
+    <a href="support.html" class="admin-nav-link">💬 Hỗ trợ</a>
+    <a href="../index.html" class="admin-nav-link" target="_blank">🌐 Xem website</a>
+    <a href="#" class="admin-nav-link" onclick="doLogout()">🚪 Đăng xuất</a>
+  </aside>
+
+  <main class="admin-main">
+    <div class="admin-topbar">
+      <div class="admin-page-title">Tổng quan hệ thống</div>
+      <div style="font-size:0.875rem;color:var(--c-text-muted);">Thống kê dữ liệu Green Trace</div>
+    </div>
+
+    <!-- Cảnh báo hệ thống (Mock) -->
+    <div class="alert alert-warning" style="margin-bottom:var(--space-lg);">
+      <span class="alert__icon">⚠️</span>
+      <div class="alert__body">
+        <strong>Lô hàng sắp hết hạn:</strong> Lô LOT-2024-MO-001 (Mật ong Hoa Rừng) sẽ hết hiệu lực vào 15/07/2026. <a href="batches.html" style="color:inherit;text-decoration:underline;">Cập nhật ngay</a>
+      </div>
+    </div>
+
+    <div class="stat-cards" id="stat-cards">
+      <div class="stat-card skeleton" style="height:120px;"></div>
+      <div class="stat-card skeleton" style="height:120px;"></div>
+      <div class="stat-card skeleton" style="height:120px;"></div>
+      <div class="stat-card skeleton" style="height:120px;"></div>
+    </div>
+
+    <div class="grid-2" style="gap:var(--space-xl);">
+      <div class="recent-orders" style="background:#fff;border-radius:var(--r-md);padding:var(--space-lg);border:1px solid var(--c-border-light);">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-md);">
+          <h3 style="font-size:1.1rem;">Đơn hàng gần đây</h3>
+          <a href="orders.html" style="font-size:0.875rem;color:var(--c-primary);font-weight:600;">Xem tất cả</a>
+        </div>
+        <div id="recent-orders-list">
+          <div style="text-align:center;padding:var(--space-xl);color:var(--c-text-muted);">Đang tải...</div>
+        </div>
+      </div>
+
+      <!-- Quick links -->
+      <div>
+        <h3 style="font-size:1.05rem;font-weight:700;margin-bottom:var(--space-md);">Thao tác nhanh</h3>
+        <div style="display:flex;flex-direction:column;gap:var(--space-sm);">
+          <a href="products.html" class="btn btn-outline" style="justify-content:flex-start;gap:var(--space-md);">📦 Quản lý sản phẩm</a>
+          <a href="batches.html" class="btn btn-outline" style="justify-content:flex-start;gap:var(--space-md);">🔖 Quản lý lô hàng & trạng thái</a>
+          <a href="orders.html" class="btn btn-outline" style="justify-content:flex-start;gap:var(--space-md);">🛒 Xử lý đơn hàng</a>
+          <a href="support.html" class="btn btn-outline" style="justify-content:flex-start;gap:var(--space-md);">💬 Yêu cầu hỗ trợ chờ xử lý</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/cart.js"></script>
+<script>
+const ORDER_STATUS = { received: 'Đã tiếp nhận', preparing: 'Đang chuẩn bị', shipping: 'Đang giao', delivered: 'Đã giao', cancelled: 'Đã hủy' };
+
+function checkAuth() {
+  const token = localStorage.getItem('gt_admin_token');
+  if (!token) {
+    document.getElementById('login-overlay').style.display = 'flex';
+    document.getElementById('admin-app').style.display = 'none';
+  } else {
+    document.getElementById('login-overlay').style.display = 'none';
+    document.getElementById('admin-app').style.display = 'grid';
+    loadDashboard();
+  }
+}
+
+async function loadDashboard() {
+  try {
+    const res = await api.admin.stats();
+    const s = res.data;
+    
+    // Load stat cards
+    document.getElementById('stat-cards').innerHTML = `
+      <div class="stat-card stat-card--green">
+        <div class="stat-card__icon">📦</div>
+        <div class="stat-card__value">${s.totalProducts}</div>
+        <div class="stat-card__label">Sản phẩm đang bán</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card__title">Tổng đơn hàng</div>
+        <div class="stat-card__value" id="stat-orders">${s.newOrders}</div>
+        <div class="stat-card__trend trend-up">↑ 12% so với tháng trước</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card__title">Doanh thu (Tháng)</div>
+        <div class="stat-card__value" id="stat-revenue">--</div>
+        <div class="stat-card__trend trend-up">↑ 5.2% so với tháng trước</div>
+      </div>
+      <div class="stat-card stat-card--blue">
+        <div class="stat-card__icon">🔖</div>
+        <div class="stat-card__value">${s.pendingBatches}</div>
+        <div class="stat-card__label">Lô chờ xác minh</div>
+      </div>`;
+
+    const ordersRes = await api.orders.list();
+    const orders = (ordersRes.data || []).slice(0, 5);
+    
+    if (!orders.length) {
+      document.getElementById('recent-orders-list').innerHTML = `<div style="text-align:center;color:var(--c-text-muted);">Chưa có đơn hàng</div>`;
+      return;
+    }
+    
+    document.getElementById('recent-orders-list').innerHTML = orders.map(o => `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--c-border-light);">
+        <div>
+          <div style="font-weight:600;font-size:0.9rem;">${o.customer_name}</div>
+          <div style="font-size:0.8rem;color:var(--c-text-muted);">${o.order_code}</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-weight:600;color:var(--c-primary-dark);">${o.total.toLocaleString('vi-VN')} đ</div>
+          <div style="font-size:0.75rem;color:var(--c-text-muted);">${new Date(o.created_at).toLocaleDateString('vi-VN')}</div>
+        </div>
+      </div>`).join('');
+  } catch (err) {
+    document.getElementById('recent-orders-list').innerHTML = `<div style="color:var(--c-error);">${err.message}</div>`;
+  }
+}
+
+async function doLogin() {
+  const user = document.getElementById('login-user').value;
+  const pass = document.getElementById('login-pass').value;
+  const errDiv = document.getElementById('login-error');
+  
+  try {
+    const res = await api.admin.login({ username: user, password: pass });
+    localStorage.setItem('gt_admin_token', res.data.token);
+    localStorage.setItem('gt_admin_user', res.data.username);
+    checkAuth();
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — Green Trace</title>
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/pages/checkout.css">
+</head>
+<body class="admin-body">
+
+
+<!-- Login overlay -->
+<div id="login-overlay" style="display:none;position:fixed;inset:0;background:var(--c-bg);z-index:9000;display:flex;align-items:center;justify-content:center;">
+  <div style="background:#fff;border-radius:var(--r-lg);padding:var(--space-2xl);width:100%;max-width:400px;box-shadow:var(--shadow-lg);">
+    <div style="text-align:center;margin-bottom:var(--space-xl);">
+      <div style="font-size:2.5rem;margin-bottom:var(--space-sm);">🌿</div>
+      <h2 style="color:var(--c-primary-dark);">Green Trace Admin</h2>
+      <div style="color:var(--c-text-muted);font-size:0.875rem;">Đăng nhập để tiếp tục</div>
+    </div>
+    <div id="login-error" style="display:none;margin-bottom:var(--space-md);"></div>
+    <div class="form-group"><label class="form-label">Tên đăng nhập</label><input type="text" id="login-user" class="form-input" placeholder="admin" value="admin"></div>
+    <div class="form-group"><label class="form-label">Mật khẩu</label><input type="password" id="login-pass" class="form-input" placeholder="••••••••" value="greentrace2024"></div>
+    <div style="background:var(--c-bg-section);border-radius:var(--r-sm);padding:var(--space-md);margin-bottom:var(--space-lg);font-size:0.8125rem;color:var(--c-text-muted);">
+      Tài khoản mẫu: <strong>admin</strong> / <strong>greentrace2024</strong>
+    </div>
+    <button class="btn btn-primary btn-block btn-lg" onclick="doLogin()">Đăng nhập</button>
+  </div>
+</div>
+
+<!-- Admin layout (hidden until logged in) -->
+<div id="admin-app" style="display:none;" class="admin-layout">
+  <aside class="admin-sidebar">
+    <div class="admin-sidebar__logo">
+      <div class="navbar__logo-icon" style="background:rgba(255,255,255,0.1);">🌿</div>
+      <span class="admin-sidebar__logo-text">Green Trace</span>
+    </div>
+    <div class="admin-sidebar__section">Quản lý</div>
+    <a href="index.html" class="admin-nav-link active">📊 Tổng quan</a>
+    <a href="products.html" class="admin-nav-link">📦 Sản phẩm</a>
+    <a href="batches.html" class="admin-nav-link">🔖 Lô hàng</a>
+    <a href="orders.html" class="admin-nav-link">🛒 Đơn hàng</a>
+    <a href="support.html" class="admin-nav-link">💬 Hỗ trợ</a>
+    <a href="../index.html" class="admin-nav-link" target="_blank">🌐 Xem website</a>
+    <a href="#" class="admin-nav-link" onclick="doLogout()">🚪 Đăng xuất</a>
+  </aside>
+
+  <main class="admin-main">
+    <div class="admin-topbar">
+      <div class="admin-page-title">Tổng quan hệ thống</div>
+      <div style="font-size:0.875rem;color:var(--c-text-muted);">Thống kê dữ liệu Green Trace</div>
+    </div>
+
+    <!-- Cảnh báo hệ thống (Mock) -->
+    <div class="alert alert-warning" style="margin-bottom:var(--space-lg);">
+      <span class="alert__icon">⚠️</span>
+      <div class="alert__body">
+        <strong>Lô hàng sắp hết hạn:</strong> Lô LOT-2024-MO-001 (Mật ong Hoa Rừng) sẽ hết hiệu lực vào 15/07/2026. <a href="batches.html" style="color:inherit;text-decoration:underline;">Cập nhật ngay</a>
+      </div>
+    </div>
+
+    <div class="stat-cards" id="stat-cards">
+      <div class="stat-card skeleton" style="height:120px;"></div>
+      <div class="stat-card skeleton" style="height:120px;"></div>
+      <div class="stat-card skeleton" style="height:120px;"></div>
+      <div class="stat-card skeleton" style="height:120px;"></div>
+    </div>
+
+    <div class="grid-2" style="gap:var(--space-xl);">
+      <div class="recent-orders" style="background:#fff;border-radius:var(--r-md);padding:var(--space-lg);border:1px solid var(--c-border-light);">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-md);">
+          <h3 style="font-size:1.1rem;">Đơn hàng gần đây</h3>
+          <a href="orders.html" style="font-size:0.875rem;color:var(--c-primary);font-weight:600;">Xem tất cả</a>
+        </div>
+        <div id="recent-orders-list">
+          <div style="text-align:center;padding:var(--space-xl);color:var(--c-text-muted);">Đang tải...</div>
+        </div>
+      </div>
+
+      <!-- Quick links -->
+      <div>
+        <h3 style="font-size:1.05rem;font-weight:700;margin-bottom:var(--space-md);">Thao tác nhanh</h3>
+        <div style="display:flex;flex-direction:column;gap:var(--space-sm);">
+          <a href="products.html" class="btn btn-outline" style="justify-content:flex-start;gap:var(--space-md);">📦 Quản lý sản phẩm</a>
+          <a href="batches.html" class="btn btn-outline" style="justify-content:flex-start;gap:var(--space-md);">🔖 Quản lý lô hàng & trạng thái</a>
+          <a href="orders.html" class="btn btn-outline" style="justify-content:flex-start;gap:var(--space-md);">🛒 Xử lý đơn hàng</a>
+          <a href="support.html" class="btn btn-outline" style="justify-content:flex-start;gap:var(--space-md);">💬 Yêu cầu hỗ trợ chờ xử lý</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/cart.js"></script>
+<script>
+const ORDER_STATUS = { received: 'Đã tiếp nhận', preparing: 'Đang chuẩn bị', shipping: 'Đang giao', delivered: 'Đã giao', cancelled: 'Đã hủy' };
+
+function checkAuth() {
+  const token = localStorage.getItem('gt_admin_token');
+  if (!token) {
+    document.getElementById('login-overlay').style.display = 'flex';
+    document.getElementById('admin-app').style.display = 'none';
+  } else {
+    document.getElementById('login-overlay').style.display = 'none';
+    document.getElementById('admin-app').style.display = 'grid';
+    loadDashboard();
+  }
+}
+
+async function loadDashboard() {
+  try {
+    const res = await api.admin.stats();
+    const s = res.data;
+    
+    // Load stat cards
+    document.getElementById('stat-cards').innerHTML = `
+      <div class="stat-card stat-card--green">
+        <div class="stat-card__icon">📦</div>
+        <div class="stat-card__value">${s.totalProducts}</div>
+        <div class="stat-card__label">Sản phẩm đang bán</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card__title">Tổng đơn hàng</div>
+        <div class="stat-card__value" id="stat-orders">${s.newOrders}</div>
+        <div class="stat-card__trend trend-up">↑ 12% so với tháng trước</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card__title">Doanh thu (Tháng)</div>
+        <div class="stat-card__value" id="stat-revenue">--</div>
+        <div class="stat-card__trend trend-up">↑ 5.2% so với tháng trước</div>
+      </div>
+      <div class="stat-card stat-card--blue">
+        <div class="stat-card__icon">🔖</div>
+        <div class="stat-card__value">${s.pendingBatches}</div>
+        <div class="stat-card__label">Lô chờ xác minh</div>
+      </div>`;
+
+    const ordersRes = await api.orders.list();
+    const orders = (ordersRes.data || []).slice(0, 5);
+    
+    if (!orders.length) {
+      document.getElementById('recent-orders-list').innerHTML = `<div style="text-align:center;color:var(--c-text-muted);">Chưa có đơn hàng</div>`;
+      return;
+    }
+    
+    document.getElementById('recent-orders-list').innerHTML = orders.map(o => `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--c-border-light);">
+        <div>
+          <div style="font-weight:600;font-size:0.9rem;">${o.customer_name}</div>
+          <div style="font-size:0.8rem;color:var(--c-text-muted);">${o.order_code}</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-weight:600;color:var(--c-primary-dark);">${o.total.toLocaleString('vi-VN')} đ</div>
+          <div style="font-size:0.75rem;color:var(--c-text-muted);">${new Date(o.created_at).toLocaleDateString('vi-VN')}</div>
+        </div>
+      </div>`).join('');
+  } catch (err) {
+    document.getElementById('recent-orders-list').innerHTML = `<div style="color:var(--c-error);">${err.message}</div>`;
+  }
+}
+
+async function doLogin() {
+  const user = document.getElementById('login-user').value;
+  const pass = document.getElementById('login-pass').value;
+  const errDiv = document.getElementById('login-error');
+  
+  try {
+    const res = await api.admin.login({ username: user, password: pass });
+    localStorage.setItem('gt_admin_token', res.data.token);
+    localStorage.setItem('gt_admin_user', res.data.username);
+    checkAuth();
+  } catch (err) {
+    errDiv.style.display = 'block';
+    errDiv.innerHTML = `<div class="alert alert-danger"><span class="alert__icon">⚠️</span><div class="alert__body">${err.message}</div></div>`;
+  }
+}
+
+async function doLogout() {
+  localStorage.removeItem('gt_admin_token');
+  localStorage.removeItem('gt_admin_user');
+  window.location.reload();
+}
+</script>
+</body>
+</html>

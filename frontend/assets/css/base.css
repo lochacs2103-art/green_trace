@@ -1,0 +1,213 @@
+/* ═══════════════════════════════════════════════════════════════
+   Green Trace — Base Styles
+   Reset + CSS Variables + Typography
+   ═══════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
+
+/* ── CSS Custom Properties ──────────────────────────────────────── */
+:root {
+  /* Colors */
+  --c-primary:       #1a4a2e;
+  --c-primary-light: #2d6b44;
+  --c-primary-dark:  #0f2e1c;
+  --c-secondary:     #7a9e7e;
+  --c-secondary-light: #a8c5ac;
+  --c-bg:            #f5f0e8;
+  --c-bg-card:       #ffffff;
+  --c-bg-section:    #f0ebe0;
+  --c-accent:        #b85c2a;
+  --c-accent-warm:   #d4962f;
+  --c-accent-light:  #f5debb;
+  --c-warning:       #c0392b;
+  --c-warning-bg:    #fdf2f2;
+  --c-warning-border:#f5c6c6;
+  --c-verified:      #16a34a;
+  --c-verified-bg:   #f0fdf4;
+  --c-pending:       #b45309;
+  --c-pending-bg:    #fffbeb;
+  --c-expired:       #6b7280;
+  --c-expired-bg:    #f9fafb;
+  --c-text:          #1c1c1c;
+  --c-text-muted:    #6b7280;
+  --c-text-light:    #9ca3af;
+  --c-border:        #e2ddd6;
+  --c-border-light:  #f0ebe3;
+
+  /* Typography */
+  --font-main: 'Be Vietnam Pro', 'Inter', sans-serif;
+
+  /* Spacing */
+  --space-xs:  4px;
+  --space-sm:  8px;
+  --space-md:  16px;
+  --space-lg:  24px;
+  --space-xl:  40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+
+  /* Border radius */
+  --r-sm:   6px;
+  --r-md:   12px;
+  --r-lg:   20px;
+  --r-full: 999px;
+
+  /* Shadows (warm-toned, not cold gray) */
+  --shadow-sm:  0 1px 3px rgba(26, 74, 46, 0.08);
+  --shadow-md:  0 4px 16px rgba(26, 74, 46, 0.10);
+  --shadow-lg:  0 8px 32px rgba(26, 74, 46, 0.12);
+  --shadow-card:0 2px 8px rgba(26, 74, 46, 0.07), 0 0 0 1px rgba(26, 74, 46, 0.04);
+
+  /* Transitions */
+  --transition: 0.2s ease;
+  --transition-slow: 0.35s ease;
+}
+
+/* ── Reset ──────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-main);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--c-text);
+  background-color: var(--c-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img, video, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; font-family: inherit; }
+input, textarea, select { font-family: inherit; }
+ul, ol { list-style: none; }
+p + p { margin-top: 0.75em; }
+
+/* ── Typography ─────────────────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--c-primary-dark);
+}
+h1 { font-size: clamp(2rem, 5vw, 3.25rem); }
+h2 { font-size: clamp(1.5rem, 3vw, 2.25rem); }
+h3 { font-size: clamp(1.2rem, 2.5vw, 1.5rem); }
+h4 { font-size: 1.125rem; }
+h5 { font-size: 1rem; }
+
+/* ── Utilities ──────────────────────────────────────────────────── */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+}
+
+.container--narrow {
+  max-width: 800px;
+}
+
+.text-muted  { color: var(--c-text-muted); }
+.text-center { text-align: center; }
+.text-right  { text-align: right; }
+.font-medium { font-weight: 500; }
+.font-semibold { font-weight: 600; }
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.flex { display: flex; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.gap-sm { gap: var(--space-sm); }
+.gap-md { gap: var(--space-md); }
+.gap-lg { gap: var(--space-lg); }
+
+/* ── Prototype ribbon ───────────────────────────────────────────── */
+.prototype-ribbon {
+  position: fixed;
+  top: 80px;
+  right: -28px;
+  z-index: 1000;
+  background: var(--c-accent-warm);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 4px 36px;
+  transform: rotate(45deg);
+  pointer-events: none;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+/* ── Section spacing ────────────────────────────────────────────── */
+.section { padding: var(--space-3xl) 0; }
+.section--sm { padding: var(--space-2xl) 0; }
+.section--alt { background-color: var(--c-bg-section); }
+
+.section-header { margin-bottom: var(--space-2xl); }
+.section-label {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-accent);
+  margin-bottom: var(--space-sm);
+}
+.section-title { margin-bottom: var(--space-sm); }
+.section-sub {
+  color: var(--c-text-muted);
+  font-size: 1.05rem;
+  max-width: 540px;
+}
+
+/* ── Grid helpers ───────────────────────────────────────────────── */
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-lg); }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-lg); }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-lg); }
+
+@media (max-width: 768px) {
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .section { padding: var(--space-2xl) 0; }
+  .container { padding: 0 var(--space-md); }
+}
+@media (min-width: 769px) and (max-width: 1024px) {
+  .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ── Loading state ──────────────────────────────────────────────── */
+.skeleton {
+  background: linear-gradient(90deg, var(--c-border-light) 25%, var(--c-border) 50%, var(--c-border-light) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+  border-radius: var(--r-sm);
+}
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── Divider ────────────────────────────────────────────────────── */
+.divider {
+  border: none;
+  border-top: 1px solid var(--c-border);
+  margin: var(--space-xl) 0;
+}
